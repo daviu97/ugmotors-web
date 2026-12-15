@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ugmotors-web",
+  "compatibility_date": "2026-12-01",
+  // Worker pequeño: sirve /public y la ruta /api/tasar (tasación por patente).
+  "main": "src/worker.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Máximo 6 tasaciones por minuto por visitante.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+  // Secreto requerido (se configura en el panel de Cloudflare, no aquí): GETAPI_KEY
+}
