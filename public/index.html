@@ -19,14 +19,14 @@
   <meta property="og:site_name" content="UG Motors" />
   <meta property="og:url" content="https://ugmotors.cl/" />
   <meta property="og:title" content="UG Motors · Vende tu auto sin dejar de usarlo" />
-  <meta property="og:description" content="Consignación virtual y compra directa en la Quinta Región. Tasación al instante, inspección con scanner y venta segura." />
+  <meta property="og:description" content="Consignación virtual y compra directa en la Quinta Región. Tasación personalizada, inspección con scanner y venta segura." />
   <meta property="og:image" content="https://ugmotors.cl/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="UG Motors: vende tu auto sin dejar de usarlo." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="UG Motors · Vende tu auto sin dejar de usarlo" />
-  <meta name="twitter:description" content="Consignación virtual y compra directa en la Quinta Región. Tasación al instante, inspección con scanner y venta segura." />
+  <meta name="twitter:description" content="Consignación virtual y compra directa en la Quinta Región. Tasación personalizada, inspección con scanner y venta segura." />
   <meta name="twitter:image" content="https://ugmotors.cl/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -398,19 +398,19 @@
       </div>
     </section>
 
-    <!-- ============ TASACIÓN INSTANTÁNEA / CONTACTO ============ -->
+    <!-- ============ TASACIÓN CON EJECUTIVO / CONTACTO ============ -->
     <section id="contacto" class="scroll-mt-20 pb-24 sm:pb-32">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div class="lg:col-span-5 reveal">
-          <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Tasación instantánea</p>
-          <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-navy sm:text-[42px]">¿Cuánto vale tu auto? Descúbrelo al instante.</h2>
-          <p class="mt-5 text-[16px] leading-relaxed text-graphite/75">Ingresa marca, modelo, versión, año y kilometraje, y te mostramos al momento un precio referencial de mercado y nuestra oferta de compra directa. Después, una persona real de nuestro equipo te contacta por llamada o WhatsApp, como prefieras.</p>
+          <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Tasación personalizada</p>
+          <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-navy sm:text-[42px]">¿Cuánto vale tu auto? Te lo decimos en minutos.</h2>
+          <p class="mt-5 text-[16px] leading-relaxed text-graphite/75">Ingresa marca, modelo, versión, año y kilometraje de tu auto. Un ejecutivo de nuestro equipo revisa el mercado para tu versión exacta y te contacta con el precio por llamada o WhatsApp, como prefieras.</p>
 
           <ol class="mt-9 space-y-0">
             <li class="relative flex gap-4 pb-7">
               <span class="absolute left-5 top-11 h-[calc(100%-2.75rem)] w-px bg-silver-line"></span>
-              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-white"><i data-lucide="zap" class="h-5 w-5"></i></span>
-              <div><p class="text-[15px] font-bold text-navy">Precio referencial al instante</p><p class="text-[13px] text-graphite/60">Calculado según versión, año y kilometraje.</p></div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-white"><i data-lucide="car-front" class="h-5 w-5"></i></span>
+              <div><p class="text-[15px] font-bold text-navy">Nos cuentas de tu auto</p><p class="text-[13px] text-graphite/60">Versión, año y kilometraje. Toma menos de 30 segundos.</p></div>
             </li>
             <li class="relative flex gap-4 pb-7">
               <span class="absolute left-5 top-11 h-[calc(100%-2.75rem)] w-px bg-silver-line"></span>
@@ -519,7 +519,7 @@
               <p id="errPat" class="mt-4 hidden rounded-xl bg-silver-soft px-4 py-3 text-[13px] font-medium text-navy"></p>
 
               <button type="button" id="tCalc" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-navy-600">
-                <i data-lucide="zap" class="h-4 w-4"></i> Ver mi precio referencial
+                Continuar <i data-lucide="arrow-right" class="h-4 w-4"></i>
               </button>
               <p class="mt-3 text-center text-[12px] text-graphite/50">Gratis y sin compromiso. Toma menos de 30 segundos.</p>
             </div>
@@ -528,11 +528,11 @@
             <div id="stepLoading" class="hidden p-6 sm:p-9">
               <div class="py-10 text-center">
                 <div class="mx-auto h-12 w-12 animate-spin rounded-full border-[3px] border-silver-line border-t-navy"></div>
-                <p class="mt-6 text-[16px] font-bold text-navy">Calculando tu precio referencial…</p>
+                <p class="mt-6 text-[16px] font-bold text-navy">Preparando tu solicitud…</p>
                 <ul id="loadSteps" class="mx-auto mt-5 max-w-xs space-y-2 text-left text-[13px] text-graphite/60">
                   <li class="flex items-center gap-2 opacity-0 transition duration-300"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>Identificando versión</li>
-                  <li class="flex items-center gap-2 opacity-0 transition duration-300"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>Comparando con referencias de mercado</li>
-                  <li class="flex items-center gap-2 opacity-0 transition duration-300"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>Ajustando por año y kilometraje</li>
+                  <li class="flex items-center gap-2 opacity-0 transition duration-300"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>Registrando año y kilometraje</li>
+                  <li class="flex items-center gap-2 opacity-0 transition duration-300"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>Asignando un ejecutivo</li>
                 </ul>
               </div>
             </div>
@@ -572,8 +572,8 @@
 
               <!-- Sin referencia (marca/modelo no listado) -->
               <div id="rManual" class="mt-5 hidden rounded-2xl border border-dashed border-silver p-5">
-                <p class="flex items-center gap-2 text-[15px] font-bold text-navy"><i data-lucide="user-round-search" class="h-5 w-5"></i>Tu auto requiere tasación personalizada</p>
-                <p class="mt-1 text-[13px] text-graphite/70">Un ejecutivo revisará el mercado para tu versión exacta y te entregará el valor en no más de 10 minutos.</p>
+                <p class="flex items-center gap-2 text-[15px] font-bold text-navy"><i data-lucide="user-round-search" class="h-5 w-5"></i>Tasación personalizada con un ejecutivo</p>
+                <p class="mt-1 text-[13px] text-graphite/70">Un ejecutivo revisará el mercado para tu versión exacta y te contactará con el precio en no más de 10 minutos.</p>
               </div>
 
               <p id="rNote" class="mt-4 flex gap-2 text-[12px] leading-relaxed text-graphite/60">
@@ -583,7 +583,7 @@
 
               <div class="my-7 h-px bg-silver-line"></div>
 
-              <p class="text-[16px] font-bold text-navy">Recibe tu valor definitivo en máximo 10 minutos</p>
+              <p class="text-[16px] font-bold text-navy">¿Dónde te enviamos el precio?</p>
               <p class="mt-1 text-[13px] text-graphite/60">Una persona real de nuestro equipo te contacta en un par de minutos.</p>
 
               <div class="mt-5 grid gap-4 sm:grid-cols-2">
@@ -622,7 +622,7 @@
               <p id="err2" class="mt-4 hidden text-[13px] font-medium text-red-600">Ingresa tu nombre y un teléfono válido.</p>
 
               <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-navy-600">
-                Quiero mi valor definitivo <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                Quiero que me contacten <i data-lucide="arrow-right" class="h-4 w-4"></i>
               </button>
               <p class="mt-3 text-center text-[12px] leading-relaxed text-graphite/50">
                 Al enviar, aceptas que usemos tus datos solo para contactarte por esta tasación. No los compartimos con terceros.
@@ -640,7 +640,7 @@
               <div class="rounded-2xl bg-silver-soft p-4"><p class="text-[11px] font-bold uppercase tracking-wider text-silver">Contacto</p><p class="mt-1 text-[15px] font-bold text-navy">En minutos</p></div>
               <div class="rounded-2xl bg-silver-soft p-4"><p class="text-[11px] font-bold uppercase tracking-wider text-silver">Valor definitivo</p><p class="mt-1 text-[15px] font-bold text-navy">Máx. 10 min</p></div>
             </div>
-            <a id="okWa" href="#" target="_blank" rel="noopener" class="mt-6 hidden text-[13px] font-semibold text-navy underline underline-offset-4">¿No se abrió WhatsApp? Toca aquí para enviar tu solicitud</a>
+            <a id="okWa" href="#" target="_blank" rel="noopener" class="mt-6 hidden text-[13px] font-semibold text-navy underline underline-offset-4">¿No enviaste tu solicitud? Toca aquí para elegir asesor por WhatsApp</a>
             <div><button id="formReset" type="button" class="mt-5 text-[14px] font-semibold text-navy underline underline-offset-4">Hacer otra tasación</button></div>
           </div>
         </div>
@@ -661,7 +661,8 @@
       <div>
         <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Contacto</p>
         <ul class="mt-4 space-y-3 text-[14px] text-graphite/80">
-          <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-navy"></i><a href="tel:+56982502791" class="hover:text-navy">+56 9 8250 2791</a></li>
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-navy"></i><a href="tel:+56982502791" class="hover:text-navy">+56 9 8250 2791</a><span class="text-graphite/50">· David</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-navy"></i><a href="tel:+56969077119" class="hover:text-navy">+56 9 6907 7119</a><span class="text-graphite/50">· José</span></li>
           <li class="flex items-center gap-2"><i data-lucide="mail" class="h-4 w-4 text-navy"></i><a href="mailto:contacto@ugmotors.cl" class="hover:text-navy">contacto@ugmotors.cl</a></li>
           <li class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4 text-navy"></i>Quinta Región, Chile</li>
         </ul>
@@ -669,7 +670,7 @@
       <div>
         <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Síguenos</p>
         <div class="mt-4 flex gap-2">
-          <a href="https://www.instagram.com/ugalde.automotriz/" target="_blank" rel="noopener" aria-label="Instagram de UG Motors" class="grid h-10 w-10 place-items-center rounded-full border border-silver-line bg-white text-navy transition hover:border-navy">
+          <a href="https://www.instagram.com/ugmotors.cl/" target="_blank" rel="noopener" aria-label="Instagram de UG Motors" class="grid h-10 w-10 place-items-center rounded-full border border-silver-line bg-white text-navy transition hover:border-navy">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
           </a>
           <a href="https://www.tiktok.com/@daviu.ugalde" target="_blank" rel="noopener" aria-label="TikTok de UG Motors" class="grid h-10 w-10 place-items-center rounded-full border border-silver-line bg-white text-navy transition hover:border-navy">
@@ -698,14 +699,27 @@
         <button type="button" id="privClose" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-silver-soft text-navy transition hover:bg-silver-line" aria-label="Cerrar política de privacidad"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
       <div class="mt-6 space-y-5 text-[14px] leading-relaxed text-graphite/80">
-        <div><h3 class="font-bold text-navy">Quién es responsable de tus datos</h3><p class="mt-1">UG Motors. Puedes escribirnos a <a href="mailto:contacto@ugmotors.cl" class="font-semibold text-navy underline underline-offset-2">contacto@ugmotors.cl</a> o al +56 9 8250 2791.</p></div>
+        <div><h3 class="font-bold text-navy">Quién es responsable de tus datos</h3><p class="mt-1">UG Motors. Puedes escribirnos a <a href="mailto:contacto@ugmotors.cl" class="font-semibold text-navy underline underline-offset-2">contacto@ugmotors.cl</a> o a los teléfonos +56 9 8250 2791 y +56 9 6907 7119.</p></div>
         <div><h3 class="font-bold text-navy">Qué datos recopilamos</h3><p class="mt-1">Tu nombre, tu teléfono, tu forma de contacto preferida y los datos del vehículo que ingresas (marca, modelo, versión, año y kilometraje).</p></div>
         <div><h3 class="font-bold text-navy">Para qué los usamos</h3><p class="mt-1">Solo para contactarte por llamada o WhatsApp, entregarte la tasación de tu vehículo y gestionar su consignación o compra. No te enviaremos publicidad sin tu autorización.</p></div>
-        <div><h3 class="font-bold text-navy">Tasación con patente</h3><p class="mt-1">Si ingresas la patente, la usamos solo para identificar el modelo de tu auto y estimar su valor a través de un proveedor de datos vehiculares. No consultamos ni guardamos datos del dueño.</p></div>
-        <div><h3 class="font-bold text-navy">Con quién los compartimos</h3><p class="mt-1">No vendemos ni cedemos tus datos. Solo los procesan los servicios que usamos para recibir tu solicitud (como WhatsApp o nuestro servicio de formularios), o una autoridad cuando la ley lo exige.</p></div>
+                <div><h3 class="font-bold text-navy">Con quién los compartimos</h3><p class="mt-1">No vendemos ni cedemos tus datos. Solo los procesan los servicios que usamos para recibir tu solicitud (como WhatsApp o nuestro servicio de formularios), o una autoridad cuando la ley lo exige.</p></div>
         <div><h3 class="font-bold text-navy">Cuánto tiempo los guardamos</h3><p class="mt-1">Mientras dure la gestión de tu vehículo y hasta 12 meses después, salvo que una obligación legal exija conservarlos por más tiempo.</p></div>
         <div><h3 class="font-bold text-navy">Tus derechos</h3><p class="mt-1">Puedes pedir en cualquier momento acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso, escribiendo a <a href="mailto:contacto@ugmotors.cl" class="font-semibold text-navy underline underline-offset-2">contacto@ugmotors.cl</a>, conforme a la legislación chilena de protección de datos personales.</p></div>
       </div>
+    </div>
+  </dialog>
+
+  <!-- ============ SELECTOR DE WHATSAPP ============ -->
+  <dialog id="waChooser" class="m-auto mb-0 w-full max-w-md rounded-t-[24px] p-0 text-graphite shadow-lift backdrop:bg-navy-900/60 sm:mb-auto sm:w-[calc(100%-2rem)] sm:rounded-[24px]" aria-labelledby="waTitle">
+    <div class="p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="waTitle" class="text-[20px] font-extrabold tracking-tight text-navy">¿Con quién quieres hablar?</h2>
+          <p class="mt-1 text-[14px] text-graphite/60">Elige a tu asesor y te abrimos WhatsApp.</p>
+        </div>
+        <button type="button" id="waClose" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-silver-soft text-navy transition hover:bg-silver-line" aria-label="Cerrar"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="waOpts" class="mt-5 grid gap-3"></div>
     </div>
   </dialog>
 
@@ -770,15 +784,29 @@
   <script>
     // ===== Configuración =====
     const CONFIG = {
-      WHATSAPP: '56982502791',      // WhatsApp de UG Motors (formato 569XXXXXXXX)
+      // WhatsApp de UG Motors (formato 569XXXXXXXX). El cliente elige con quién hablar.
+      ASESORES: [
+        { nombre: 'David', numero: '56982502791', tel: '+56 9 8250 2791' },
+        { nombre: 'José', numero: '56969077119', tel: '+56 9 6907 7119' }
+      ],
       LEAD_ENDPOINT: '',            // ← URL que recibe los leads en JSON (Formspree, Google Apps Script, CRM). Vacío = se abre WhatsApp.
       MARKET_API_URL: '',           // ← API propia de precios de mercado. Vacío = base local de referencia.
       OFERTA_COMPRA: [0.80, 0.86],  // compra directa = 80%–86% del valor de mercado
       RANGO_MERCADO: 0.05,          // ±5% alrededor del valor de mercado estimado
       KM_ANUAL: 15000               // kilometraje anual esperado en Chile
     };
-    const WHATSAPP = CONFIG.WHATSAPP;
-    const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    const waLink = (msg, numero = CONFIG.ASESORES[0].numero) => `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+    // Selector de WhatsApp: muestra ambos asesores con el mensaje listo.
+    function elegirWhatsApp(msg) {
+      const dlg = document.getElementById('waChooser');
+      document.getElementById('waOpts').innerHTML = CONFIG.ASESORES.map(a => `
+        <a href="${waLink(msg, a.numero)}" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-2xl border border-silver-line p-4 transition hover:border-navy hover:bg-silver-soft">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-wa text-[18px] font-bold text-white">${a.nombre[0]}</span>
+          <span class="flex-1"><span class="block text-[16px] font-bold text-navy">${a.nombre}</span><span class="block text-[13px] text-graphite/60">${a.tel}</span></span>
+          <span class="rounded-full bg-wa px-3 py-1.5 text-[12px] font-semibold text-white">Chatear</span>
+        </a>`).join('');
+      dlg.showModal();
+    }
 
     const IMG = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`;
     // ===== Inventario real =====
@@ -916,7 +944,7 @@
       fill('mMantBox', 'mMant', c.mantenciones, li);
       fill('mEquipBox', 'mEquip', c.equipamiento, t => `<span class="rounded-full border border-silver-line px-3 py-1.5 text-[13px] font-semibold text-graphite/80">${t}</span>`);
       fill('mChecksBox', 'mChecks', c.inspeccion, li);
-      document.getElementById('mWa').href = waLink(`Hola UG Motors, me interesa el ${c.marca} ${c.modelo} ${c.version} ${c.anio} (${kmFmt(c.km)})${c.precio ? ` publicado a ${clp(c.precio)}` : ''}. ¿Está disponible?`);
+      document.getElementById('mWa').dataset.msg = (`Hola UG Motors, me interesa el ${c.marca} ${c.modelo} ${c.version} ${c.anio} (${kmFmt(c.km)})${c.precio ? ` publicado a ${clp(c.precio)}` : ''}. ¿Está disponible?`);
       modal.dataset.open = 'true';
       document.body.classList.add('modal-open');
       lucide.createIcons();
@@ -1258,9 +1286,7 @@
     }
     document.querySelectorAll('.modo-tab').forEach(b => b.addEventListener('click', () => { setModo(b.dataset.modo); $('errPat').classList.add('hidden'); }));
     inpPat.addEventListener('input', () => { inpPat.value = normPat(inpPat.value).slice(0, 6); });
-    fetch('/api/tasar?estado=1').then(r => r.ok ? r.json() : null).then(e => {
-      if (e && e.activo) { $('modoTabs').classList.replace('hidden', 'grid'); setModo('patente'); }
-    }).catch(() => {});
+    // Tasación por patente desactivada: el precio lo entrega un ejecutivo.
 
     async function tasarPatente(patente) {
       try {
@@ -1302,8 +1328,8 @@
       const lis = [...$('loadSteps').children];
       lis.forEach(li => li.classList.add('opacity-0'));
       lis.forEach((li, i) => setTimeout(() => li.classList.remove('opacity-0'), 250 + i * 350));
-      const [res] = await Promise.all([man ? null : estimarValor(autoActual), new Promise(r => setTimeout(r, 1400))]);
-      tasacion = res;
+      await new Promise(r => setTimeout(r, 1200));
+      tasacion = null; // sin precio automático: lo entrega un ejecutivo
       mostrarResultado();
     });
 
@@ -1380,12 +1406,12 @@
         ref_mercado: tasacion ? tasacion.mercado : null, ref_compra_directa: tasacion ? tasacion.compra : null
       };
       const msg = [
-        'Hola UG Motors 👋 Solicito mi valor definitivo.',
+        'Hola UG Motors 👋 Quiero tasar mi auto.',
         `• Interés: ${lead.interes}`,
         `• Auto: ${lead.auto} ${lead.anio}`,
         autoActual.patente ? `• Patente: ${autoActual.patente}` : null,
         `• Kilometraje: ${kmFmt(lead.km)}`,
-        tasacion ? `• Ref. consignación: ${rango(tasacion.mercado)}` : '• Requiere tasación personalizada',
+        '• Solicito tasación con un ejecutivo',
         tasacion ? `• Ref. compra directa: ${rango(tasacion.compra)}` : null,
         `• Nombre: ${nombre}`,
         `• Teléfono: ${telefono}`,
@@ -1393,21 +1419,21 @@
       ].filter(Boolean).join('\n');
 
       const okWa = $('okWa');
-      okWa.href = waLink(msg);
+      okWa.dataset.msg = msg;
       if (CONFIG.LEAD_ENDPOINT) {
         okWa.classList.add('hidden');
         fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
           .catch(() => okWa.classList.remove('hidden'));
       } else {
         okWa.classList.remove('hidden');
-        window.open(okWa.href, '_blank', 'noopener');
+        elegirWhatsApp(msg);
       }
 
       const primer = nombre.split(' ')[0];
       $('okTitle').textContent = `¡Listo, ${primer}!`;
       $('okText').textContent = via === 'Llamada'
-        ? `Un ejecutivo te llamará al ${telefono} en un par de minutos y tendrás tu valor definitivo en no más de 10 minutos.`
-        : `Un ejecutivo te escribirá por WhatsApp al ${telefono} en un par de minutos y tendrás tu valor definitivo en no más de 10 minutos.`;
+        ? `Un ejecutivo te llamará al ${telefono} con el precio de tu auto en no más de 10 minutos.`
+        : `Un ejecutivo te escribirá por WhatsApp al ${telefono} con el precio de tu auto en no más de 10 minutos.`;
       form.classList.add('hidden');
       $('formOk').classList.remove('hidden');
     });
@@ -1421,7 +1447,15 @@
     });
 
     // ===== WhatsApp flotante =====
-    document.getElementById('waFloat').href = waLink('Hola UG Motors, quiero información sobre la consignación virtual.');
+    document.getElementById('waFloat').dataset.msg = 'Hola UG Motors, quiero información sobre la consignación virtual.';
+    // Todo botón de WhatsApp abre el selector de asesor
+    ['waFloat', 'mWa', 'okWa'].forEach(id => document.getElementById(id).addEventListener('click', e => {
+      e.preventDefault();
+      elegirWhatsApp(e.currentTarget.dataset.msg || 'Hola UG Motors');
+    }));
+    const waDlg = document.getElementById('waChooser');
+    document.getElementById('waClose').addEventListener('click', () => waDlg.close());
+    waDlg.addEventListener('click', e => { if (e.target === waDlg) waDlg.close(); else if (e.target.closest('a')) setTimeout(() => waDlg.close(), 300); });
 
     // ===== Reveal on scroll =====
     const io = new IntersectionObserver(entries => entries.forEach(en => {
