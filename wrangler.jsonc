@@ -11,7 +11,7 @@
   },
   // Máximo 6 tasaciones por minuto por visitante.
   "ratelimits": [
-    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }
+    { "name": "LIMITER", "namespace_id": "1002", "simple": { "limit": 6, "period": 60 } }
   ],
   "observability": { "enabled": true }
   // Secreto requerido (se configura en el panel de Cloudflare, no aquí): GETAPI_KEY
