@@ -816,6 +816,14 @@
       .map(k => ({ src: `autos/${slug}/${k}.jpg`, thumb: `autos/${slug}/t${k}.jpg` }));
     const CARS = [
       {
+        id: 2, marca: 'Changan', modelo: 'CX70', version: 'Luxury 1.6', tipo: 'SUV',
+        anio: 2022, km: 55000, trans: 'Manual', comb: 'Bencina', motor: '1.6',
+        precio: null, modo: 'Stock propio',
+        fotos: FOTOS('changan-cx70-2022', 14),
+        resumen: 'Único dueño, uso particular.',
+        equipamiento: ['7 asientos', 'Sunroof', 'Pantalla táctil', 'Tapiz de cuero', 'Llantas de aleación', 'Barras de techo']
+      },
+      {
         id: 1, marca: 'Mini', modelo: 'Cooper S', version: '1.6 Turbo (R56 · motor N18)', tipo: 'Hatchback',
         anio: 2011, km: 129000, trans: 'Manual 6 velocidades', comb: 'Bencina', motor: '1.6 Turbo N18',
         precio: 11490000, modo: 'Stock propio',
