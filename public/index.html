@@ -31,18 +31,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'] },
           colors: {
             navy: { DEFAULT: '#1B1E25', 600: '#2A2E37', 700: '#121419', 900: '#0A0B0E' },
             silver: { DEFAULT: '#8B95A7', soft: '#F4F5F7', line: '#E4E6EA' },
-            graphite: '#1F2937',
+            graphite: '#1F2329',
             wa: '#25D366'
           },
           letterSpacing: { brand: '0.28em' },
@@ -57,31 +57,125 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <style>
-    body { font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; color: #1F2937; -webkit-font-smoothing: antialiased; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    .nav-scrolled { background: rgba(255,255,255,.88); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-color: #E4E6EA !important; }
-    .chip[aria-pressed="true"] { background: #1B1E25; color: #fff; border-color: #1B1E25; }
-    .card-img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-    .car-card:hover .card-img { transform: scale(1.04); }
-    .img-fallback { background: linear-gradient(135deg,#EFF0F2 0%,#F9FAFA 50%,#E7E9EC 100%); }
+    :root { --asfalto: #1B1E25; --maza: #8B95A7; --hormigon: #EDEEF0; --linea: #D9DCE1; }
+    html { scroll-padding-top: 76px; }
+    body { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 100%; color: #1F2329; -webkit-font-smoothing: antialiased; }
+    .wide { font-stretch: 125%; letter-spacing: -0.01em; }
+    .asphalt { background: var(--asfalto); }
+    .bg-concrete { background: var(--hormigon); }
+    a, button, [role="button"] { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--maza); outline-offset: 2px; }
+    input:focus, select:focus, textarea:focus { outline: none; }
+
+    /* Botones */
+    .btn-dark, .btn-light { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: 0 1.4rem; border-radius: 8px; font-weight: 600; font-size: 15px; transition: background-color .2s, color .2s; }
+    .btn-dark { background: var(--asfalto); color: #fff; }
+    .btn-dark:hover { background: #2A2E37; }
+    .btn-light { background: #fff; color: var(--asfalto); }
+    .btn-light:hover { background: var(--hormigon); }
+    .nav-link { padding: .4rem 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+    .nav-link:hover { border-color: var(--asfalto); }
+
+    /* Patente: el precio se muestra como una placa */
+    .plate { display: inline-flex; align-items: center; white-space: nowrap; font-stretch: 125%; font-weight: 800; letter-spacing: .01em; color: var(--asfalto); background: #fff; border: 2px solid var(--asfalto); border-radius: 6px; padding: .2em .55em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .plate.sold { border-color: var(--maza); color: #5B6372; }
+
+    /* Hero */
+    .hero-wheel { position: absolute; width: min(1100px, 150vw); height: min(1100px, 150vw); left: -38%; top: -22%; color: rgba(255,255,255,.055); pointer-events: none; }
+    .hero-actions { display: grid; border-top: 1px solid rgba(255,255,255,.18); }
+    .hero-actions a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid rgba(255,255,255,.18); transition: padding-left .25s ease; }
+    .hero-actions a:hover { padding-left: .5rem; }
+    .hero-actions .t { font-stretch: 125%; font-weight: 700; font-size: 19px; }
+    .hero-actions .s { font-size: 14px; color: rgba(255,255,255,.65); text-align: right; }
+    @media (max-width: 480px) { .hero-actions .s { display: none; } }
+    .hero-car { display: block; }
+    .hero-car:focus-visible { outline-color: #fff; }
+
+    /* Franja de confianza */
+    .trust { display: flex; gap: .9rem; align-items: flex-start; padding: 1.25rem 0; border-bottom: 1px solid var(--linea); font-size: 14px; color: rgba(31,35,41,.75); }
+    .trust:last-child { border-bottom: 0; }
+    .trust b { display: block; font-size: 15px; color: var(--asfalto); }
+    .trust svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--asfalto); }
+    @media (min-width: 768px) { .trust { border-bottom: 0; border-left: 1px solid var(--linea); padding: 1.5rem 1.5rem; } .trust:first-child { border-left: 0; padding-left: 0; } }
+
+    /* Filtros */
+    .chip { min-height: 40px; padding: 0 1rem; border-radius: 6px; border: 1px solid var(--linea); font-size: 14px; font-weight: 600; color: #1F2329; background: #fff; transition: border-color .2s; }
+    .chip:hover { border-color: var(--asfalto); }
+    .chip[aria-pressed="true"] { background: var(--asfalto); color: #fff; border-color: var(--asfalto); }
+
+    /* Tarjeta de auto: foto protagonista, sin caja */
+    .car-card { display: block; text-align: left; }
+    .car-photo { position: relative; overflow: hidden; border-radius: 6px; background: #E4E6EA; aspect-ratio: 4 / 3; }
+    .car-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .car-card:hover .car-photo img { transform: scale(1.03); }
+    .car-card.is-sold .car-photo img { filter: grayscale(1) contrast(.9); opacity: .75; }
+    .sold-stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-8deg); font-stretch: 125%; font-weight: 800; font-size: 26px; letter-spacing: .02em; color: var(--asfalto); background: #fff; border: 3px solid var(--asfalto); border-radius: 8px; padding: .25em .7em; }
+    .tag { position: absolute; left: .75rem; top: .75rem; display: inline-flex; align-items: center; gap: .35rem; background: rgba(255,255,255,.95); color: var(--asfalto); font-size: 12px; font-weight: 600; padding: .35rem .6rem; border-radius: 4px; }
+
+    /* Calzada de 3 pasos */
+    .road { display: grid; gap: 2.5rem; position: relative; }
+    .road li { position: relative; padding-left: 4.25rem; }
+    .road li::before { content: ''; position: absolute; left: 1.4rem; top: 3rem; bottom: -2.5rem; width: 3px; background: repeating-linear-gradient(to bottom, var(--asfalto) 0 14px, transparent 14px 26px); }
+    .road li:last-child::before { display: none; }
+    .road-n { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 6px; background: var(--asfalto); color: #fff; font-stretch: 125%; font-weight: 800; font-size: 20px; }
+    .road h3 { font-stretch: 125%; font-weight: 700; font-size: 20px; color: var(--asfalto); line-height: 1.2; padding-top: .45rem; }
+    .road p { margin-top: .6rem; font-size: 16px; line-height: 1.6; color: rgba(31,35,41,.75); max-width: 34rem; }
+    @media (min-width: 1024px) {
+      .road { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3rem; }
+      .road li { padding-left: 0; padding-top: 4.5rem; }
+      .road li::before { left: 3.6rem; right: -3rem; top: 1.4rem; bottom: auto; width: auto; height: 3px; background: repeating-linear-gradient(to right, var(--asfalto) 0 22px, transparent 22px 38px); }
+    }
+
+    /* Lista de revisiones */
+    .checks > div { padding: 1.6rem 0; border-top: 1px solid var(--linea); }
+    .checks > div:last-child { border-bottom: 1px solid var(--linea); }
+    .checks dt { display: flex; align-items: center; gap: .7rem; font-stretch: 125%; font-weight: 700; font-size: 20px; color: var(--asfalto); }
+    .checks dt svg { width: 22px; height: 22px; }
+    .checks dd { margin-top: .6rem; font-size: 16px; line-height: 1.6; color: rgba(31,35,41,.75); max-width: 38rem; }
+
+    /* Comparación */
+    .compare-head { display: none; }
+    .compare-row { display: grid; gap: .75rem; padding: 1.5rem 0; border-top: 1px solid #CDD1D7; }
+    .compare-row:last-child { border-bottom: 1px solid #CDD1D7; }
+    .compare .bad { font-size: 15px; color: #5B6372; text-decoration: line-through; text-decoration-color: rgba(91,99,114,.6); }
+    .compare .good { font-size: 16px; line-height: 1.6; color: rgba(31,35,41,.8); }
+    .compare .good b { display: block; font-stretch: 125%; font-size: 18px; color: var(--asfalto); margin-bottom: .2rem; }
+    @media (min-width: 768px) {
+      .compare-head { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; padding-bottom: .9rem; font-size: 14px; font-weight: 600; color: #5B6372; }
+      .compare-row { grid-template-columns: 5fr 7fr; gap: 2rem; }
+    }
+
+    .buy-list li { display: flex; align-items: center; gap: .8rem; padding: 1.05rem 0; border-top: 1px solid rgba(255,255,255,.18); font-stretch: 125%; font-weight: 600; font-size: 17px; }
+    .buy-list li:last-child { border-bottom: 1px solid rgba(255,255,255,.18); }
+    .buy-list svg { width: 20px; height: 20px; color: var(--maza); }
+
+    /* Ficha y galería */
     .modal-open { overflow: hidden; }
     .thumbs { scrollbar-width: thin; }
-    .thumb[aria-current="true"] { outline: 2px solid #1B1E25; outline-offset: 2px; opacity: 1; }
+    .thumb[aria-current="true"] { outline: 2px solid var(--asfalto); outline-offset: 2px; opacity: 1; }
     .thumb { opacity: .7; transition: opacity .2s; }
     .thumb:hover { opacity: 1; }
     #modal[data-open="true"] { opacity: 1; pointer-events: auto; }
     #modal[data-open="true"] .modal-panel { transform: none; opacity: 1; }
-    .modal-panel { transform: translateY(16px) scale(.98); opacity: 0; transition: all .35s cubic-bezier(.2,.7,.2,1); }
-    .radio-card input:checked + div { border-color: #1B1E25; background: #F4F5F7; box-shadow: inset 0 0 0 1px #1B1E25; }
-    .radio-card input:checked + div .dot { background: #1B1E25; box-shadow: inset 0 0 0 3px #fff; border-color: #1B1E25; }
+    .modal-panel { transform: translateY(16px); opacity: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s; }
+    .img-fallback { background: #E4E6EA; }
+
+    /* Formulario */
+    .radio-card input:checked + div { border-color: var(--asfalto); background: #F4F5F7; box-shadow: inset 0 0 0 1px var(--asfalto); }
+    .radio-card input:checked + div .dot { background: var(--asfalto); box-shadow: inset 0 0 0 3px #fff; border-color: var(--asfalto); }
+    .radio-card input:focus-visible + div { outline: 3px solid var(--maza); outline-offset: 2px; }
+    .modo-tab[aria-pressed="true"] { background: #fff; color: var(--asfalto); }
+    .modo-tab[aria-pressed="false"] { color: #5B6372; }
+
+    /* Un solo movimiento de entrada: la llanta del hero rueda al cargar */
+    @keyframes rollIn { from { opacity: 0; } to { opacity: 1; } }
+    .hero-wheel { animation: rollIn 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    @media (prefers-reduced-motion: reduce) { .hero-wheel { animation: none; } .car-photo img, .hero-actions a { transition: none; } }
     .wa-pulse::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #25D366; animation: pulse 2.4s ease-out infinite; z-index: -1; }
     @keyframes pulse { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.7); opacity: 0; } }
-    .grid-lines { background-image: linear-gradient(#E4E6EA 1px, transparent 1px), linear-gradient(90deg, #E4E6EA 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 65%); -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 65%); }
-    input:focus, select:focus, textarea:focus { outline: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .wa-pulse::before { animation: none; } }
-    .modo-tab[aria-pressed="true"] { background: #fff; color: #1B1E25; box-shadow: 0 1px 3px rgba(27,30,37,.12); }
-    .modo-tab[aria-pressed="false"] { color: #8B95A7; }
+    @media (prefers-reduced-motion: reduce) { .wa-pulse::before { animation: none; } }
+    .nav-scrolled { border-color: #D9DCE1 !important; }
+    .reveal { }
   </style>
 </head>
 
@@ -93,339 +187,243 @@
       <circle cx="50" cy="50" r="8" fill="#8B95A7"/>
       <path fill="currentColor" fill-rule="evenodd" d="M44.62 99.77C28.98 97.98 15.22 89.05 7.08 75.40C4.33 70.79 2.51 66.16 1.34 60.77C0.46 56.73 0.23 54.54 0.23 50.21C0.23 44.42 0.98 39.61 2.68 34.46C8.18 17.88 21.74 5.49 38.82 1.47C43.16 0.44 44.50 0.31 50.31 0.32C54.95 0.33 56.05 0.39 58.28 0.79C65.73 2.13 71.80 4.55 77.86 8.59C81.16 10.80 83.07 12.40 86.03 15.45C92.20 21.81 96.33 29.18 98.55 37.80C99.69 42.22 99.99 44.79 99.99 50.21C99.99 55.45 99.74 57.57 98.64 62.08C94.07 80.66 78.86 95.23 60.04 99.06C55.78 99.92 48.79 100.25 44.62 99.77ZM56.58 95.97C62.77 95.08 69.13 92.74 74.61 89.35C81.90 84.83 87.83 78.27 91.63 70.53C94.97 63.71 96.38 57.62 96.38 49.94C96.37 37.21 91.38 25.60 82.06 16.65C74.93 9.81 65.98 5.52 55.90 4.11C53.11 3.72 46.46 3.77 43.58 4.21C24.48 7.12 9.36 21.05 4.99 39.75C4.12 43.44 3.93 45.37 3.94 50.31C3.96 55.32 4.28 57.93 5.38 62.07C10.01 79.36 24.69 92.75 42.30 95.75C46.78 96.52 52.18 96.60 56.58 95.97ZM47.10 94.70C44.62 94.47 41.57 93.94 41.14 93.66C40.22 93.07 40.16 92.53 40.79 90.79C41.33 89.32 41.41 89.21 41.87 89.33C45.22 90.17 52.18 90.39 56.00 89.78C57.20 89.58 58.36 89.41 58.58 89.38C58.89 89.35 59.08 89.63 59.49 90.79C60.07 92.41 60.01 93.18 59.26 93.67C58.26 94.32 50.31 94.99 47.10 94.70ZM37.68 93.04C35.24 92.31 35.36 92.41 36.00 91.75C36.49 91.24 36.75 90.30 38.22 83.84C40.00 76.04 40.11 75.02 39.35 73.85C39.14 73.53 37.84 72.52 36.46 71.59C34.32 70.16 33.80 69.90 32.89 69.82C32.31 69.77 31.51 69.83 31.13 69.96C30.75 70.09 27.69 72.26 24.33 74.80C19.83 78.19 18.14 79.58 17.90 80.09L17.57 80.78L16.86 79.99C15.96 78.99 15.01 77.75 15.01 77.57C15.01 77.49 15.22 77.43 15.48 77.43C16.21 77.43 16.67 77.04 21.01 72.79C27.83 66.12 27.76 66.20 28.03 65.14C28.16 64.61 28.21 63.92 28.15 63.61C28.03 63.06 26.83 60.25 25.93 58.41C25.41 57.36 24.36 56.59 23.19 56.42C22.73 56.35 19.02 56.57 14.93 56.91C8.15 57.46 7.46 57.55 6.90 57.97C6.56 58.22 6.25 58.39 6.21 58.35C6.13 58.26 5.69 55.18 5.69 54.65C5.69 54.30 5.77 54.28 6.26 54.47C6.99 54.75 7.44 54.68 15.11 53.09C22.34 51.59 22.66 51.50 23.47 50.82C24.30 50.12 24.65 49.09 25.04 46.14C25.44 43.10 25.31 42.25 24.25 41.22C23.89 40.88 21.88 39.70 19.77 38.60C17.67 37.50 14.73 35.94 13.25 35.13C11.37 34.10 10.27 33.62 9.58 33.55L8.61 33.44L9.48 31.62L10.35 29.80L10.89 30.38C11.30 30.81 13.14 31.60 18.35 33.61C22.16 35.06 25.66 36.31 26.15 36.38C27.77 36.59 28.60 36.08 30.93 33.41C34.12 29.76 34.12 29.69 30.29 22.88C28.76 20.14 27.15 17.26 26.71 16.46C25.86 14.89 25.03 13.87 24.60 13.87C24.04 13.87 24.37 13.53 25.91 12.53C27.91 11.22 27.85 11.24 27.85 11.97C27.85 12.69 28.05 13.01 32.70 19.36C37.30 25.64 37.24 25.57 38.27 26.07C39.41 26.62 39.81 26.61 41.82 26.00C42.73 25.72 44.01 25.34 44.65 25.16C45.30 24.99 46.11 24.61 46.44 24.33C47.62 23.34 47.68 22.99 48.24 14.59C48.71 7.54 48.73 6.72 48.45 6.15C48.28 5.81 48.14 5.49 48.14 5.45C48.14 5.42 49.07 5.38 50.21 5.38L52.29 5.38L51.94 6.06C51.62 6.67 51.61 7.10 51.85 11.28C51.99 13.79 52.23 17.41 52.38 19.33C52.63 22.64 52.68 22.86 53.24 23.67C53.92 24.63 54.36 24.83 58.01 25.89C61.64 26.93 62.12 26.71 65.15 22.62C71.56 13.98 72.36 12.81 72.36 12.07L72.36 11.35L73.34 11.92C73.88 12.23 74.74 12.77 75.23 13.10L76.14 13.72L75.50 13.99C74.74 14.31 74.67 14.42 70.79 21.42C66.73 28.75 66.72 28.78 67.20 30.51C67.41 31.26 67.98 31.96 70.95 35.14C71.85 36.11 73.01 36.55 74.22 36.38C74.62 36.33 77.28 35.38 80.12 34.28C82.97 33.18 86.08 31.98 87.03 31.62C88.01 31.24 89.01 30.69 89.35 30.35L89.95 29.75L90.78 31.56C91.24 32.56 91.61 33.41 91.61 33.46C91.61 33.50 91.23 33.54 90.77 33.54C89.93 33.54 89.18 33.92 78.01 39.89C75.70 41.13 75.15 41.85 75.16 43.67C75.17 45.94 75.68 49.16 76.17 50.02C76.98 51.47 77.10 51.51 89.39 53.97C92.59 54.61 93.37 54.71 93.88 54.52C94.21 54.39 94.53 54.33 94.57 54.37C94.65 54.45 94.44 56.33 94.20 57.72L94.08 58.40L93.45 57.95C92.88 57.54 92.13 57.45 85.13 56.89C79.04 56.41 77.27 56.33 76.65 56.52C75.39 56.89 74.54 57.81 73.80 59.58C73.44 60.46 72.92 61.62 72.65 62.16C71.94 63.56 71.97 65.09 72.72 66.20C73.04 66.66 75.74 69.38 78.72 72.24C82.88 76.22 84.27 77.43 84.67 77.43C84.96 77.43 85.20 77.55 85.19 77.69C85.19 77.83 84.61 78.59 83.90 79.37L82.61 80.80L82.26 80.08C82.01 79.54 80.44 78.24 75.97 74.85C72.70 72.38 69.72 70.22 69.34 70.06C68.96 69.90 68.19 69.77 67.64 69.77C66.73 69.77 66.37 69.94 63.97 71.48C61.74 72.92 61.23 73.34 60.82 74.12C60.15 75.36 60.19 75.64 62.11 84.05C63.81 91.46 63.73 91.18 64.35 91.87C64.68 92.23 64.70 92.35 64.47 92.43C63.63 92.71 61.32 93.37 61.18 93.37C61.09 93.37 61.01 92.98 61.01 92.49C61.02 91.90 60.56 90.43 59.58 87.89C58.79 85.84 57.59 82.68 56.93 80.86C55.08 75.83 54.75 75.57 50.11 75.57C47.73 75.57 46.94 75.64 46.42 75.90C44.92 76.66 44.76 76.95 42.86 82.19C42.10 84.30 40.96 87.38 40.33 89.03C39.42 91.45 39.22 92.18 39.32 92.81C39.39 93.23 39.42 93.57 39.39 93.56C39.36 93.55 38.59 93.32 37.68 93.04ZM31.45 90.63C27.22 88.65 23.62 86.28 20.55 83.43C18.13 81.18 18.12 80.83 20.46 78.98L21.45 78.19L22.42 79.13C25.80 82.37 31.13 85.82 35.26 87.42L36.16 87.76L36.01 88.76C35.57 91.76 34.67 92.13 31.45 90.63ZM65.27 91.29C64.95 91.10 64.58 90.07 64.19 88.35C64.08 87.83 64.14 87.74 64.73 87.54C65.86 87.14 69.77 85.17 71.25 84.24C73.13 83.06 75.46 81.30 77.18 79.74C77.95 79.04 78.67 78.47 78.79 78.47C79.19 78.47 81.03 80.03 81.27 80.59C81.68 81.53 81.36 82.08 79.35 83.80C75.98 86.69 72.63 88.87 68.95 90.59C67.00 91.50 65.97 91.70 65.27 91.29ZM84.68 76.40C84.45 76.31 83.83 75.78 83.29 75.23L82.32 74.22L83.57 72.36C85.90 68.91 88.77 62.29 89.25 59.24L89.40 58.33L90.89 58.46C92.77 58.61 93.01 58.71 93.39 59.45C93.68 60.01 93.66 60.21 93.16 62.07C92.42 64.80 91.46 67.23 89.96 70.16C88.10 73.82 86.56 76.11 85.78 76.38C85.42 76.50 85.13 76.60 85.11 76.59C85.10 76.58 84.91 76.50 84.68 76.40ZM13.73 75.83C11.50 73.44 7.78 65.43 6.91 61.13C6.66 59.92 6.68 59.80 7.07 59.27C7.56 58.61 8.08 58.43 9.64 58.41L10.79 58.39L11.16 59.99C11.96 63.48 14.43 68.95 16.78 72.46L17.93 74.18L16.84 75.29C15.92 76.22 15.63 76.40 15.00 76.40C14.46 76.40 14.12 76.25 13.73 75.83ZM53.73 65.52C54.47 65.35 56.04 64.73 57.22 64.16C59.07 63.26 59.63 62.85 61.18 61.32C64.19 58.33 65.68 55.03 65.89 50.92C66.07 47.28 65.30 44.38 63.38 41.44C58.75 34.37 49.34 32.17 42.06 36.47C33.77 41.37 31.78 52.69 37.90 60.11C39.96 62.61 43.02 64.57 46.18 65.43C48.01 65.92 51.81 65.97 53.73 65.52ZM48.45 64.07C48.22 64.01 47.52 63.87 46.89 63.74C42.49 62.86 38.45 59.20 36.81 54.63C36.02 52.40 35.90 48.82 36.54 46.44C38.25 40.09 44.45 35.66 51.04 36.09C54.65 36.32 57.73 37.76 60.25 40.40C62.81 43.08 64.14 46.38 64.15 50.10C64.16 52.50 63.76 54.15 62.60 56.51C60.96 59.86 57.42 62.71 53.74 63.66C52.41 64.01 49.24 64.25 48.45 64.07ZM51.42 61.80C52.62 60.78 52.37 59.08 50.92 58.47C50.01 58.09 49.31 58.27 48.65 59.04C47.92 59.91 47.96 60.93 48.74 61.71C49.53 62.50 50.54 62.53 51.42 61.80ZM52.08 55.87C53.29 55.51 54.75 54.27 55.47 53.00C56.04 51.98 56.11 51.69 56.11 50.10C56.10 48.68 56.01 48.18 55.64 47.47C54.43 45.20 52.63 44.07 50.22 44.05C45.05 44.02 42.19 49.77 45.34 53.88C46.37 55.24 48.17 56.11 49.96 56.11C50.69 56.11 51.65 56.00 52.08 55.87ZM6.09 53.02C5.49 52.41 5.49 52.41 5.49 49.85C5.49 45.53 6.09 41.69 7.50 36.99C7.95 35.48 8.14 35.12 8.62 34.87C9.41 34.46 9.69 34.49 10.93 35.12C12.60 35.96 12.55 35.81 11.86 37.95C10.63 41.77 10.23 44.25 10.10 48.81C9.99 52.87 9.97 53.01 9.55 53.11C6.69 53.75 6.83 53.75 6.09 53.02ZM91.93 53.42C91.58 53.33 91.07 53.20 90.79 53.14L90.27 53.02L90.25 49.96C90.24 48.27 90.11 46.01 89.97 44.93C89.67 42.68 88.72 38.66 88.13 37.10C87.67 35.90 87.65 35.94 89.28 35.12C91.53 33.99 92.16 34.47 93.14 38.10C94.26 42.21 94.55 44.24 94.67 48.59L94.77 52.56L94.24 53.09C93.68 53.64 93.08 53.73 91.93 53.42ZM41.19 51.71C42.39 50.66 42.17 48.91 40.78 48.33C39.36 47.73 37.99 48.60 37.99 50.10C37.99 51.84 39.93 52.81 41.19 51.71ZM61.41 51.82C63.13 50.80 62.37 48.18 60.35 48.18C58.81 48.18 57.92 49.59 58.59 51.00C59.13 52.14 60.29 52.48 61.41 51.82ZM50.92 41.74C51.77 41.38 52.07 40.87 52.07 39.78C52.07 39.12 51.95 38.86 51.43 38.42C49.58 36.86 47.09 39.19 48.58 41.09C48.97 41.59 49.60 41.98 50.06 42.02C50.15 42.02 50.54 41.90 50.92 41.74ZM13.25 30.52C10.69 29.46 10.63 28.86 12.79 25.63C15.42 21.69 18.11 18.68 21.64 15.75C23.09 14.54 23.84 14.40 24.63 15.19C25.27 15.83 26.27 17.81 26.05 18.00C25.96 18.08 25.13 18.76 24.22 19.50C20.98 22.16 18.34 25.23 15.94 29.11C15.27 30.18 14.68 31.05 14.61 31.05C14.55 31.04 13.93 30.81 13.25 30.52ZM84.23 28.91C81.80 25.15 78.95 21.91 75.78 19.30C74.87 18.54 74.09 17.91 74.05 17.88C74.01 17.86 74.36 17.18 74.83 16.38C75.57 15.12 75.78 14.91 76.41 14.79C77.40 14.60 78.23 15.20 81.49 18.43C84.20 21.11 86.34 23.73 88.02 26.43C89.53 28.85 89.29 29.67 86.85 30.56L85.59 31.01L84.23 28.91ZM30.04 13.90C28.94 12.40 28.78 11.94 29.09 11.18C29.71 9.68 37.68 6.78 43.61 5.91C46.47 5.49 46.41 5.49 47.12 6.20C47.71 6.79 47.72 6.84 47.59 8.32C47.52 9.15 47.43 9.86 47.41 9.90C47.38 9.93 46.38 10.09 45.18 10.25C40.92 10.81 36.88 11.98 33.08 13.78L30.76 14.87L30.04 13.90ZM67.51 13.94C64.14 12.23 58.45 10.59 54.49 10.19L53.01 10.04L52.86 9.21C52.56 7.51 52.66 6.72 53.24 6.14C53.87 5.51 54.01 5.50 56.52 5.89C60.86 6.57 65.21 7.87 68.87 9.58C71.69 10.89 71.93 11.55 70.39 13.64C69.88 14.34 69.44 14.90 69.41 14.90C69.38 14.89 68.53 14.46 67.51 13.94Z"/>
     </symbol>
+    <symbol id="ug-wheel-dark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="8" fill="currentColor"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M44.62 99.77C28.98 97.98 15.22 89.05 7.08 75.40C4.33 70.79 2.51 66.16 1.34 60.77C0.46 56.73 0.23 54.54 0.23 50.21C0.23 44.42 0.98 39.61 2.68 34.46C8.18 17.88 21.74 5.49 38.82 1.47C43.16 0.44 44.50 0.31 50.31 0.32C54.95 0.33 56.05 0.39 58.28 0.79C65.73 2.13 71.80 4.55 77.86 8.59C81.16 10.80 83.07 12.40 86.03 15.45C92.20 21.81 96.33 29.18 98.55 37.80C99.69 42.22 99.99 44.79 99.99 50.21C99.99 55.45 99.74 57.57 98.64 62.08C94.07 80.66 78.86 95.23 60.04 99.06C55.78 99.92 48.79 100.25 44.62 99.77ZM56.58 95.97C62.77 95.08 69.13 92.74 74.61 89.35C81.90 84.83 87.83 78.27 91.63 70.53C94.97 63.71 96.38 57.62 96.38 49.94C96.37 37.21 91.38 25.60 82.06 16.65C74.93 9.81 65.98 5.52 55.90 4.11C53.11 3.72 46.46 3.77 43.58 4.21C24.48 7.12 9.36 21.05 4.99 39.75C4.12 43.44 3.93 45.37 3.94 50.31C3.96 55.32 4.28 57.93 5.38 62.07C10.01 79.36 24.69 92.75 42.30 95.75C46.78 96.52 52.18 96.60 56.58 95.97ZM47.10 94.70C44.62 94.47 41.57 93.94 41.14 93.66C40.22 93.07 40.16 92.53 40.79 90.79C41.33 89.32 41.41 89.21 41.87 89.33C45.22 90.17 52.18 90.39 56.00 89.78C57.20 89.58 58.36 89.41 58.58 89.38C58.89 89.35 59.08 89.63 59.49 90.79C60.07 92.41 60.01 93.18 59.26 93.67C58.26 94.32 50.31 94.99 47.10 94.70ZM37.68 93.04C35.24 92.31 35.36 92.41 36.00 91.75C36.49 91.24 36.75 90.30 38.22 83.84C40.00 76.04 40.11 75.02 39.35 73.85C39.14 73.53 37.84 72.52 36.46 71.59C34.32 70.16 33.80 69.90 32.89 69.82C32.31 69.77 31.51 69.83 31.13 69.96C30.75 70.09 27.69 72.26 24.33 74.80C19.83 78.19 18.14 79.58 17.90 80.09L17.57 80.78L16.86 79.99C15.96 78.99 15.01 77.75 15.01 77.57C15.01 77.49 15.22 77.43 15.48 77.43C16.21 77.43 16.67 77.04 21.01 72.79C27.83 66.12 27.76 66.20 28.03 65.14C28.16 64.61 28.21 63.92 28.15 63.61C28.03 63.06 26.83 60.25 25.93 58.41C25.41 57.36 24.36 56.59 23.19 56.42C22.73 56.35 19.02 56.57 14.93 56.91C8.15 57.46 7.46 57.55 6.90 57.97C6.56 58.22 6.25 58.39 6.21 58.35C6.13 58.26 5.69 55.18 5.69 54.65C5.69 54.30 5.77 54.28 6.26 54.47C6.99 54.75 7.44 54.68 15.11 53.09C22.34 51.59 22.66 51.50 23.47 50.82C24.30 50.12 24.65 49.09 25.04 46.14C25.44 43.10 25.31 42.25 24.25 41.22C23.89 40.88 21.88 39.70 19.77 38.60C17.67 37.50 14.73 35.94 13.25 35.13C11.37 34.10 10.27 33.62 9.58 33.55L8.61 33.44L9.48 31.62L10.35 29.80L10.89 30.38C11.30 30.81 13.14 31.60 18.35 33.61C22.16 35.06 25.66 36.31 26.15 36.38C27.77 36.59 28.60 36.08 30.93 33.41C34.12 29.76 34.12 29.69 30.29 22.88C28.76 20.14 27.15 17.26 26.71 16.46C25.86 14.89 25.03 13.87 24.60 13.87C24.04 13.87 24.37 13.53 25.91 12.53C27.91 11.22 27.85 11.24 27.85 11.97C27.85 12.69 28.05 13.01 32.70 19.36C37.30 25.64 37.24 25.57 38.27 26.07C39.41 26.62 39.81 26.61 41.82 26.00C42.73 25.72 44.01 25.34 44.65 25.16C45.30 24.99 46.11 24.61 46.44 24.33C47.62 23.34 47.68 22.99 48.24 14.59C48.71 7.54 48.73 6.72 48.45 6.15C48.28 5.81 48.14 5.49 48.14 5.45C48.14 5.42 49.07 5.38 50.21 5.38L52.29 5.38L51.94 6.06C51.62 6.67 51.61 7.10 51.85 11.28C51.99 13.79 52.23 17.41 52.38 19.33C52.63 22.64 52.68 22.86 53.24 23.67C53.92 24.63 54.36 24.83 58.01 25.89C61.64 26.93 62.12 26.71 65.15 22.62C71.56 13.98 72.36 12.81 72.36 12.07L72.36 11.35L73.34 11.92C73.88 12.23 74.74 12.77 75.23 13.10L76.14 13.72L75.50 13.99C74.74 14.31 74.67 14.42 70.79 21.42C66.73 28.75 66.72 28.78 67.20 30.51C67.41 31.26 67.98 31.96 70.95 35.14C71.85 36.11 73.01 36.55 74.22 36.38C74.62 36.33 77.28 35.38 80.12 34.28C82.97 33.18 86.08 31.98 87.03 31.62C88.01 31.24 89.01 30.69 89.35 30.35L89.95 29.75L90.78 31.56C91.24 32.56 91.61 33.41 91.61 33.46C91.61 33.50 91.23 33.54 90.77 33.54C89.93 33.54 89.18 33.92 78.01 39.89C75.70 41.13 75.15 41.85 75.16 43.67C75.17 45.94 75.68 49.16 76.17 50.02C76.98 51.47 77.10 51.51 89.39 53.97C92.59 54.61 93.37 54.71 93.88 54.52C94.21 54.39 94.53 54.33 94.57 54.37C94.65 54.45 94.44 56.33 94.20 57.72L94.08 58.40L93.45 57.95C92.88 57.54 92.13 57.45 85.13 56.89C79.04 56.41 77.27 56.33 76.65 56.52C75.39 56.89 74.54 57.81 73.80 59.58C73.44 60.46 72.92 61.62 72.65 62.16C71.94 63.56 71.97 65.09 72.72 66.20C73.04 66.66 75.74 69.38 78.72 72.24C82.88 76.22 84.27 77.43 84.67 77.43C84.96 77.43 85.20 77.55 85.19 77.69C85.19 77.83 84.61 78.59 83.90 79.37L82.61 80.80L82.26 80.08C82.01 79.54 80.44 78.24 75.97 74.85C72.70 72.38 69.72 70.22 69.34 70.06C68.96 69.90 68.19 69.77 67.64 69.77C66.73 69.77 66.37 69.94 63.97 71.48C61.74 72.92 61.23 73.34 60.82 74.12C60.15 75.36 60.19 75.64 62.11 84.05C63.81 91.46 63.73 91.18 64.35 91.87C64.68 92.23 64.70 92.35 64.47 92.43C63.63 92.71 61.32 93.37 61.18 93.37C61.09 93.37 61.01 92.98 61.01 92.49C61.02 91.90 60.56 90.43 59.58 87.89C58.79 85.84 57.59 82.68 56.93 80.86C55.08 75.83 54.75 75.57 50.11 75.57C47.73 75.57 46.94 75.64 46.42 75.90C44.92 76.66 44.76 76.95 42.86 82.19C42.10 84.30 40.96 87.38 40.33 89.03C39.42 91.45 39.22 92.18 39.32 92.81C39.39 93.23 39.42 93.57 39.39 93.56C39.36 93.55 38.59 93.32 37.68 93.04ZM31.45 90.63C27.22 88.65 23.62 86.28 20.55 83.43C18.13 81.18 18.12 80.83 20.46 78.98L21.45 78.19L22.42 79.13C25.80 82.37 31.13 85.82 35.26 87.42L36.16 87.76L36.01 88.76C35.57 91.76 34.67 92.13 31.45 90.63ZM65.27 91.29C64.95 91.10 64.58 90.07 64.19 88.35C64.08 87.83 64.14 87.74 64.73 87.54C65.86 87.14 69.77 85.17 71.25 84.24C73.13 83.06 75.46 81.30 77.18 79.74C77.95 79.04 78.67 78.47 78.79 78.47C79.19 78.47 81.03 80.03 81.27 80.59C81.68 81.53 81.36 82.08 79.35 83.80C75.98 86.69 72.63 88.87 68.95 90.59C67.00 91.50 65.97 91.70 65.27 91.29ZM84.68 76.40C84.45 76.31 83.83 75.78 83.29 75.23L82.32 74.22L83.57 72.36C85.90 68.91 88.77 62.29 89.25 59.24L89.40 58.33L90.89 58.46C92.77 58.61 93.01 58.71 93.39 59.45C93.68 60.01 93.66 60.21 93.16 62.07C92.42 64.80 91.46 67.23 89.96 70.16C88.10 73.82 86.56 76.11 85.78 76.38C85.42 76.50 85.13 76.60 85.11 76.59C85.10 76.58 84.91 76.50 84.68 76.40ZM13.73 75.83C11.50 73.44 7.78 65.43 6.91 61.13C6.66 59.92 6.68 59.80 7.07 59.27C7.56 58.61 8.08 58.43 9.64 58.41L10.79 58.39L11.16 59.99C11.96 63.48 14.43 68.95 16.78 72.46L17.93 74.18L16.84 75.29C15.92 76.22 15.63 76.40 15.00 76.40C14.46 76.40 14.12 76.25 13.73 75.83ZM53.73 65.52C54.47 65.35 56.04 64.73 57.22 64.16C59.07 63.26 59.63 62.85 61.18 61.32C64.19 58.33 65.68 55.03 65.89 50.92C66.07 47.28 65.30 44.38 63.38 41.44C58.75 34.37 49.34 32.17 42.06 36.47C33.77 41.37 31.78 52.69 37.90 60.11C39.96 62.61 43.02 64.57 46.18 65.43C48.01 65.92 51.81 65.97 53.73 65.52ZM48.45 64.07C48.22 64.01 47.52 63.87 46.89 63.74C42.49 62.86 38.45 59.20 36.81 54.63C36.02 52.40 35.90 48.82 36.54 46.44C38.25 40.09 44.45 35.66 51.04 36.09C54.65 36.32 57.73 37.76 60.25 40.40C62.81 43.08 64.14 46.38 64.15 50.10C64.16 52.50 63.76 54.15 62.60 56.51C60.96 59.86 57.42 62.71 53.74 63.66C52.41 64.01 49.24 64.25 48.45 64.07ZM51.42 61.80C52.62 60.78 52.37 59.08 50.92 58.47C50.01 58.09 49.31 58.27 48.65 59.04C47.92 59.91 47.96 60.93 48.74 61.71C49.53 62.50 50.54 62.53 51.42 61.80ZM52.08 55.87C53.29 55.51 54.75 54.27 55.47 53.00C56.04 51.98 56.11 51.69 56.11 50.10C56.10 48.68 56.01 48.18 55.64 47.47C54.43 45.20 52.63 44.07 50.22 44.05C45.05 44.02 42.19 49.77 45.34 53.88C46.37 55.24 48.17 56.11 49.96 56.11C50.69 56.11 51.65 56.00 52.08 55.87ZM6.09 53.02C5.49 52.41 5.49 52.41 5.49 49.85C5.49 45.53 6.09 41.69 7.50 36.99C7.95 35.48 8.14 35.12 8.62 34.87C9.41 34.46 9.69 34.49 10.93 35.12C12.60 35.96 12.55 35.81 11.86 37.95C10.63 41.77 10.23 44.25 10.10 48.81C9.99 52.87 9.97 53.01 9.55 53.11C6.69 53.75 6.83 53.75 6.09 53.02ZM91.93 53.42C91.58 53.33 91.07 53.20 90.79 53.14L90.27 53.02L90.25 49.96C90.24 48.27 90.11 46.01 89.97 44.93C89.67 42.68 88.72 38.66 88.13 37.10C87.67 35.90 87.65 35.94 89.28 35.12C91.53 33.99 92.16 34.47 93.14 38.10C94.26 42.21 94.55 44.24 94.67 48.59L94.77 52.56L94.24 53.09C93.68 53.64 93.08 53.73 91.93 53.42ZM41.19 51.71C42.39 50.66 42.17 48.91 40.78 48.33C39.36 47.73 37.99 48.60 37.99 50.10C37.99 51.84 39.93 52.81 41.19 51.71ZM61.41 51.82C63.13 50.80 62.37 48.18 60.35 48.18C58.81 48.18 57.92 49.59 58.59 51.00C59.13 52.14 60.29 52.48 61.41 51.82ZM50.92 41.74C51.77 41.38 52.07 40.87 52.07 39.78C52.07 39.12 51.95 38.86 51.43 38.42C49.58 36.86 47.09 39.19 48.58 41.09C48.97 41.59 49.60 41.98 50.06 42.02C50.15 42.02 50.54 41.90 50.92 41.74ZM13.25 30.52C10.69 29.46 10.63 28.86 12.79 25.63C15.42 21.69 18.11 18.68 21.64 15.75C23.09 14.54 23.84 14.40 24.63 15.19C25.27 15.83 26.27 17.81 26.05 18.00C25.96 18.08 25.13 18.76 24.22 19.50C20.98 22.16 18.34 25.23 15.94 29.11C15.27 30.18 14.68 31.05 14.61 31.05C14.55 31.04 13.93 30.81 13.25 30.52ZM84.23 28.91C81.80 25.15 78.95 21.91 75.78 19.30C74.87 18.54 74.09 17.91 74.05 17.88C74.01 17.86 74.36 17.18 74.83 16.38C75.57 15.12 75.78 14.91 76.41 14.79C77.40 14.60 78.23 15.20 81.49 18.43C84.20 21.11 86.34 23.73 88.02 26.43C89.53 28.85 89.29 29.67 86.85 30.56L85.59 31.01L84.23 28.91ZM30.04 13.90C28.94 12.40 28.78 11.94 29.09 11.18C29.71 9.68 37.68 6.78 43.61 5.91C46.47 5.49 46.41 5.49 47.12 6.20C47.71 6.79 47.72 6.84 47.59 8.32C47.52 9.15 47.43 9.86 47.41 9.90C47.38 9.93 46.38 10.09 45.18 10.25C40.92 10.81 36.88 11.98 33.08 13.78L30.76 14.87L30.04 13.90ZM67.51 13.94C64.14 12.23 58.45 10.59 54.49 10.19L53.01 10.04L52.86 9.21C52.56 7.51 52.66 6.72 53.24 6.14C53.87 5.51 54.01 5.50 56.52 5.89C60.86 6.57 65.21 7.87 68.87 9.58C71.69 10.89 71.93 11.55 70.39 13.64C69.88 14.34 69.44 14.90 69.41 14.90C69.38 14.89 68.53 14.46 67.51 13.94Z"/>
+    </symbol>
     <symbol id="ug-word" viewBox="0 0 1010 100">
       <path fill="currentColor" fill-rule="evenodd" d="M51.87 100.30C33.45 98.01 15.96 90.26 7.51 80.65C0.30 72.46 0.00 70.62 0.00 34.08L0.00 1.87L3.04 1.93C4.71 1.96 13.01 2.70 21.50 3.57L36.92 5.14L37.38 37.85L37.85 70.56L40.48 75.04C46.06 84.52 56.26 88.79 73.36 88.79C88.04 88.79 94.75 86.68 101.46 79.97C104.35 77.08 106.85 73.56 107.53 71.41C108.34 68.84 108.74 57.94 108.87 34.80C108.97 16.68 109.22 1.71 109.43 1.54C109.64 1.37 118.01 2.11 128.04 3.19L146.26 5.14L146.26 36.45L146.26 67.76L143.64 73.36C140.38 80.35 135.86 85.10 128.04 89.74C114.36 97.86 98.47 101.00 71.96 100.79C62.45 100.72 53.41 100.50 51.87 100.30ZM183.64 99.56C168.08 96.14 157.37 88.19 153.54 77.20C152.10 73.09 151.87 69.02 151.87 47.66L151.87 22.90L154.63 17.92C158.84 10.31 165.85 5.51 177.63 2.17C183.10 0.62 187.97 0.47 231.20 0.47L278.76 0.47L279.92 4.38C280.56 6.53 281.34 9.35 281.67 10.64L282.26 12.99L242.30 13.27L202.34 13.55L198.16 15.89C195.61 17.32 193.16 19.69 191.87 21.97C189.84 25.54 189.75 26.61 189.74 47.09C189.72 61.26 190.10 69.77 190.86 72.32C192.36 77.38 199.26 84.27 204.31 85.77C208.21 86.93 261.68 87.51 261.68 86.39C261.68 86.11 259.23 82.64 256.23 78.68C253.23 74.73 245.88 64.87 239.89 56.78L229.00 42.06L249.33 42.06L269.67 42.06L284.46 63.14C300.60 86.13 301.61 88.39 298.58 94.77C295.56 101.13 297.34 100.94 240.47 100.86C201.80 100.80 187.88 100.48 183.64 99.56ZM337.38 50.47L337.38 0.00L349.19 -0.00C355.83 -0.00 362.68 0.50 364.84 1.15C371.50 3.14 375.20 8.17 389.25 34.39C396.45 47.81 402.62 58.82 402.96 58.84C403.58 58.88 416.26 36.86 426.62 17.76C429.55 12.36 433.05 6.78 434.39 5.35C438.07 1.45 444.39 -0.00 457.65 -0.00L469.16 0.00L469.16 50.47L469.16 100.93L459.81 100.93L450.47 100.93L450.47 60.75C450.47 28.25 450.23 20.56 449.24 20.56C447.91 20.56 445.06 25.23 428.63 54.29C422.65 64.88 416.87 74.34 415.79 75.32C414.10 76.85 412.34 77.10 403.27 77.10C394.39 77.10 392.42 76.83 390.85 75.41C389.82 74.47 384.45 65.64 378.93 55.78C362.68 26.76 358.90 20.56 357.45 20.56C356.26 20.56 356.07 26.05 356.07 60.75L356.07 100.93L346.73 100.93L337.38 100.93L337.38 50.47ZM510.07 99.48C493.98 95.58 482.06 83.17 478.04 66.13C476.27 58.63 476.27 43.25 478.04 35.75C481.19 22.38 489.80 10.31 499.79 5.25C508.22 0.97 514.60 0.03 535.08 0.01C561.26 -0.01 569.66 2.42 579.65 12.90C588.60 22.28 592.35 31.67 593.17 46.77C594.67 74.43 582.12 94.22 559.73 99.49C551.73 101.38 517.86 101.37 510.07 99.48ZM628.97 60.30L628.97 19.66L609.58 19.41L590.19 19.16L590.19 9.81L590.19 0.47L638.55 0.23L686.92 -0.02L686.92 9.80L686.92 19.63L667.29 19.63L647.66 19.63L647.66 60.28L647.66 100.93L638.32 100.93L628.97 100.93L628.97 60.30ZM717.76 99.91C706.01 97.64 693.64 88.12 688.41 77.34C680.79 61.59 681.41 36.48 689.80 21.83C695.81 11.33 707.19 3.07 718.59 0.94C725.15 -0.28 757.18 -0.27 763.65 0.95C780.00 4.05 792.66 16.01 797.76 33.18C799.77 39.94 800.08 58.56 798.31 66.27C794.44 83.15 782.33 95.71 766.27 99.49C759.56 101.08 725.28 101.37 717.76 99.91ZM806.77 50.70L807.01 0.47L847.66 0.47C885.87 0.47 888.54 0.58 891.93 2.26C908.68 10.58 909.02 34.62 892.62 51.69L887.07 57.48L895.86 78.97C900.69 90.79 904.65 100.57 904.66 100.70C904.67 100.83 900.14 100.93 894.59 100.93L884.51 100.93L877.16 83.15C873.12 73.36 869.49 65.16 869.09 64.91C868.69 64.66 858.87 67.51 847.27 71.25L826.18 78.04L826.18 89.49L826.17 100.93L816.35 100.93L806.53 100.93L806.77 50.70ZM914.22 91.40L914.49 81.78L949.07 81.31C974.62 80.96 984.19 80.53 985.73 79.65C990.64 76.84 991.28 69.07 986.99 64.27L984.27 61.21L958.72 60.68C929.99 60.07 927.49 59.59 920.35 53.30C918.12 51.34 915.04 47.48 913.52 44.72C910.97 40.11 910.75 38.99 910.75 30.37C910.75 22.55 911.09 20.33 912.87 16.73C915.75 10.88 920.94 5.84 927.10 2.91L932.24 0.47L968.93 0.18L1005.61 -0.10L1005.61 9.30L1005.61 18.69L995.56 18.68C990.04 18.67 974.79 18.79 961.68 18.93C934.68 19.24 932.85 19.65 930.18 26.00C928.93 28.98 928.91 29.92 930.02 33.09C930.73 35.10 932.49 37.63 933.94 38.70C936.43 40.54 938.07 40.68 961.98 41.12L987.38 41.59L992.71 44.21C999.43 47.50 1005.89 54.55 1007.99 60.88C1010.43 68.23 1009.57 79.40 1006.06 85.84C1002.86 91.73 999.49 94.77 992.52 98.05L987.38 100.47L950.67 100.74L913.95 101.02L914.22 91.40ZM560.33 79.09C565.83 76.53 571.22 70.68 572.70 65.66C575.67 55.61 574.87 39.30 571.03 31.78C568.52 26.87 563.42 22.74 557.79 21.07C551.03 19.06 519.20 19.02 512.51 21.01C502.06 24.11 496.67 32.28 495.66 46.55C494.36 64.79 499.63 75.85 511.68 80.16C513.33 80.75 522.94 81.19 535.05 81.23C554.75 81.29 555.81 81.20 560.33 79.09ZM766.89 79.08C772.56 76.44 777.00 71.35 779.07 65.12C780.26 61.55 780.50 57.97 780.19 48.73C779.83 38.16 779.52 36.40 777.26 32.00C774.20 26.07 768.94 22.00 762.52 20.63C754.94 19.00 724.68 19.34 718.63 21.12C711.20 23.31 705.52 29.43 703.29 37.65C700.76 47.00 701.58 61.51 705.05 68.60C706.47 71.49 708.99 74.89 710.67 76.17C716.59 80.69 719.54 81.17 741.59 81.23C761.30 81.29 762.35 81.20 766.89 79.08ZM852.81 48.17C873.95 41.30 877.51 39.87 880.09 37.19C885.27 31.82 886.59 25.06 883.08 21.87C881.26 20.22 879.13 20.07 853.64 19.82L826.17 19.55L826.17 37.81C826.17 51.74 826.44 56.07 827.33 56.07C827.97 56.07 839.43 52.52 852.81 48.17Z"/>
     </symbol>
   </svg>
 
   <!-- ============ NAVBAR ============ -->
-  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
-    <nav class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-silver-line bg-white">
+    <nav class="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8">
       <a href="#inicio" class="flex items-center gap-3" aria-label="UG Motors, inicio">
-        <svg class="wheel-logo block h-10 w-10 shrink-0 text-navy" aria-hidden="true"><use href="#ug-wheel"/></svg>
-        <svg class="block h-[17px] w-[172px] text-navy" role="img" aria-label="UG Motors"><use href="#ug-word"/></svg>
+        <svg class="wheel-logo block h-9 w-9 shrink-0 text-navy" aria-hidden="true"><use href="#ug-wheel"/></svg>
+        <svg class="block h-[16px] w-[162px] text-navy" role="img" aria-label="UG Motors"><use href="#ug-word"/></svg>
       </a>
 
-      <ul class="hidden items-center gap-9 text-[14px] font-medium text-graphite/80 lg:flex">
-        <li><a href="#catalogo" class="transition hover:text-navy">Catálogo</a></li>
-        <li><a href="#como-funciona" class="transition hover:text-navy">Cómo funciona</a></li>
-        <li><a href="#compramos" class="transition hover:text-navy">Véndenos tu auto</a></li>
+      <ul class="hidden items-center gap-8 text-[15px] font-medium text-graphite lg:flex">
+        <li><a href="#catalogo" class="nav-link">Autos</a></li>
+        <li><a href="#como-funciona" class="nav-link">Consignación</a></li>
+        <li><a href="#compramos" class="nav-link">Compramos tu auto</a></li>
+        <li><a href="#contacto" class="nav-link">Tasación</a></li>
       </ul>
 
       <div class="flex items-center gap-2">
-        <a href="#contacto" data-mode="consignar" class="js-mode hidden rounded-full bg-navy px-5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-navy-600 sm:inline-flex">Consignar mi auto</a>
-        <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-full border border-silver-line lg:hidden" aria-label="Abrir menú" aria-expanded="false">
+        <a href="#contacto" data-mode="consignar" class="js-mode btn-dark hidden sm:inline-flex">Tasar mi auto</a>
+        <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-lg border border-silver-line lg:hidden" aria-label="Abrir menú" aria-expanded="false">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
     </nav>
 
-    <!-- mobile menu -->
     <div id="mobileMenu" class="hidden border-t border-silver-line bg-white lg:hidden">
-      <ul class="space-y-1 px-5 py-4 text-[15px] font-medium">
-        <li><a href="#catalogo" class="block rounded-lg px-3 py-3 hover:bg-silver-soft">Catálogo</a></li>
-        <li><a href="#como-funciona" class="block rounded-lg px-3 py-3 hover:bg-silver-soft">Cómo funciona</a></li>
-        <li><a href="#compramos" class="block rounded-lg px-3 py-3 hover:bg-silver-soft">Véndenos tu auto</a></li>
-        <li class="pt-2"><a href="#contacto" data-mode="consignar" class="js-mode block rounded-full bg-navy px-5 py-3.5 text-center font-semibold text-white">Consignar mi auto</a></li>
+      <ul class="px-5 py-3 text-[16px] font-medium">
+        <li><a href="#catalogo" class="block border-b border-silver-line py-3.5">Autos</a></li>
+        <li><a href="#como-funciona" class="block border-b border-silver-line py-3.5">Consignación</a></li>
+        <li><a href="#compramos" class="block border-b border-silver-line py-3.5">Compramos tu auto</a></li>
+        <li class="pt-4 pb-2"><a href="#contacto" data-mode="consignar" class="js-mode btn-dark w-full">Tasar mi auto</a></li>
       </ul>
     </div>
   </header>
 
   <main>
-    <!-- ============ HERO ============ -->
-    <section id="inicio" class="relative overflow-hidden pt-[72px]">
-      <div class="grid-lines pointer-events-none absolute inset-0 opacity-70"></div>
-      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-10 pt-8 sm:px-8 sm:pt-10 lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-16">
-        <div class="lg:col-span-7 reveal">
-          <h1 class="text-[30px] font-extrabold leading-[1.08] tracking-tight text-navy sm:mt-5 sm:text-[46px] lg:text-[52px]">
-            Compra, vende o consigna tu auto.
-            <span class="block text-silver">Fácil, seguro y sin complicaciones.</span>
-          </h1>
-          <p class="mt-5 text-[16px] font-semibold text-navy sm:text-[17px]">Nosotros nos encargamos de todo:</p>
-          <ul class="mt-3 flex max-w-xl flex-wrap gap-2 text-[13px] font-medium text-graphite/80 sm:text-[14px]">
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-silver-line bg-white px-3 py-1.5"><i data-lucide="camera" class="h-4 w-4 text-navy"></i>Fotos profesionales</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-silver-line bg-white px-3 py-1.5"><i data-lucide="megaphone" class="h-4 w-4 text-navy"></i>Publicación</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-silver-line bg-white px-3 py-1.5"><i data-lucide="scan-line" class="h-4 w-4 text-navy"></i>Revisión con scanner</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-silver-line bg-white px-3 py-1.5"><i data-lucide="route" class="h-4 w-4 text-navy"></i>Pruebas de ruta</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-silver-line bg-white px-3 py-1.5"><i data-lucide="messages-square" class="h-4 w-4 text-navy"></i>Negociación</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-silver-line bg-white px-3 py-1.5"><i data-lucide="file-check-2" class="h-4 w-4 text-navy"></i>Papeles y transferencia</li>
-          </ul>
+    <!-- ============ HERO: franja de asfalto ============ -->
+    <section id="inicio" class="asphalt relative overflow-hidden pt-[68px] text-white">
+      <svg class="wheel-logo hero-wheel" aria-hidden="true"><use href="#ug-wheel-dark"/></svg>
+      <div class="relative mx-auto grid max-w-7xl gap-10 px-5 pb-0 pt-12 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pt-20">
+        <div class="lg:col-span-6 lg:pb-20">
+          <h1 class="wide text-[38px] font-extrabold leading-[1.02] sm:text-[56px] lg:text-[64px]">Compra, vende o consigna tu auto.</h1>
+          <p class="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-white/75">En la Quinta Región. Revisamos cada auto con scanner, lo fotografiamos, lo publicamos y nos encargamos de los papeles. Tú sigues usando el tuyo hasta que se vende.</p>
 
-          <div class="mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:gap-3">
-            <a href="#catalogo" class="group flex flex-col items-center gap-2 rounded-2xl text-center sm:text-left bg-navy px-2 py-4 text-white shadow-lift transition hover:bg-navy-600 sm:items-start sm:gap-4 sm:p-5">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10"><i data-lucide="car-front" class="h-5 w-5"></i></span>
-              <span class="flex-1"><span class="block text-[13px] font-bold leading-tight sm:text-[15px]">Comprar un auto</span><span class="mt-0.5 block text-[11px] text-white/70 sm:text-[13px]">Ver catálogo</span></span>
-                          </a>
-            <a href="#contacto" data-mode="consignar" class="js-mode group flex flex-col items-center gap-2 rounded-2xl text-center sm:text-left border border-silver-line bg-white px-2 py-4 text-navy shadow-soft transition hover:border-navy sm:items-start sm:gap-4 sm:p-5">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-silver-soft"><i data-lucide="handshake" class="h-5 w-5"></i></span>
-              <span class="flex-1"><span class="block text-[13px] font-bold leading-tight sm:text-[15px]">Consignar mi auto</span><span class="mt-0.5 block text-[11px] text-graphite/60 sm:text-[13px]">Lo vendemos por ti</span></span>
-                          </a>
-            <a href="#compramos" class="group flex flex-col items-center gap-2 rounded-2xl text-center sm:text-left border border-silver-line bg-white px-2 py-4 text-navy shadow-soft transition hover:border-navy sm:items-start sm:gap-4 sm:p-5">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-silver-soft"><i data-lucide="banknote" class="h-5 w-5"></i></span>
-              <span class="flex-1"><span class="block text-[13px] font-bold leading-tight sm:text-[15px]">Véndenos tu auto</span><span class="mt-0.5 block text-[11px] text-graphite/60 sm:text-[13px]">Pago el mismo día</span></span>
-                          </a>
-          </div>
-
-          <p class="mt-6 flex items-center gap-2 text-[13px] text-graphite/60">
-            <i data-lucide="shield-check" class="h-4 w-4 text-navy"></i>
-            Cero desconocidos en tu casa. Cero riesgos al recibir el pago.
-          </p>
+          <nav class="hero-actions mt-10" aria-label="Qué quieres hacer">
+            <a href="#catalogo"><span class="t">Comprar un auto</span><span class="s">Ver los autos disponibles</span></a>
+            <a href="#contacto" data-mode="consignar" class="js-mode"><span class="t">Consignar el mío</span><span class="s">Lo vendemos por ti</span></a>
+            <a href="#compramos"><span class="t">Vendérselo a UG Motors</span><span class="s">Pago el mismo día</span></a>
+          </nav>
         </div>
 
-        <!-- Auto destacado (se llena con el primer auto del catálogo) -->
-        <div class="relative hidden lg:col-span-5 lg:block reveal">
-          <button type="button" id="heroCar" class="group hidden w-full overflow-hidden rounded-[28px] border border-silver-line bg-white text-left shadow-lift transition hover:-translate-y-0.5" aria-label="Ver auto destacado">
-            <div class="img-fallback relative aspect-[4/3] overflow-hidden">
-              <img id="heroImg" alt="" class="card-img absolute inset-0 h-full w-full object-cover" />
-              <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-bold text-navy shadow-soft"><i data-lucide="sparkles" class="h-3.5 w-3.5 text-amber-500"></i>Recién publicado</span>
-            </div>
-            <div class="flex items-center justify-between gap-4 p-5">
-              <div>
-                <p id="heroTitle" class="text-[17px] font-bold text-navy"></p>
-                <p id="heroMeta" class="text-[13px] text-graphite/60"></p>
-              </div>
-              <div class="text-right">
-                <p id="heroPrice" class="text-[20px] font-extrabold tracking-tight text-navy"></p>
-                <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-navy">Ver ficha <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
-              </div>
-            </div>
+        <!-- Auto destacado: el primer auto disponible del catálogo -->
+        <div class="relative lg:col-span-6 lg:-mr-8 xl:-mr-20">
+          <button type="button" id="heroCar" class="hero-car group hidden w-full text-left" aria-label="Ver auto destacado">
+            <span class="block overflow-hidden rounded-t-md bg-[#2A2E37]">
+              <img id="heroImg" alt="" class="block aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
+            </span>
+            <span class="flex flex-wrap items-end justify-between gap-4 bg-white px-6 py-5 text-navy">
+              <span>
+                <span class="block text-[13px] font-medium text-graphite/70">Recién llegado</span>
+                <span id="heroTitle" class="wide mt-1 block text-[20px] font-bold"></span>
+                <span id="heroMeta" class="mt-1 block text-[14px] text-graphite/70"></span>
+              </span>
+              <span id="heroPrice" class="plate text-[20px]"></span>
+            </span>
           </button>
         </div>
       </div>
+    </section>
 
-      <!-- Trust bar -->
-      <div class="relative border-y border-silver-line bg-silver-soft/60">
-        <div class="mx-auto grid max-w-7xl gap-px px-5 sm:px-8 md:grid-cols-3">
-          <div class="flex items-center gap-4 py-3 md:py-6 md:pr-6">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-navy shadow-soft"><i data-lucide="scan-line" class="h-5 w-5"></i></span>
-            <div><p class="text-[15px] font-bold text-navy">Inspección con Scanner Profesional</p><p class="hidden text-[13px] text-graphite/60 sm:block">Códigos de falla y kilometraje real</p></div>
-          </div>
-          <div class="flex items-center gap-4 border-silver-line py-3 md:py-6 md:border-l md:px-6">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-navy shadow-soft"><i data-lucide="route" class="h-5 w-5"></i></span>
-            <div><p class="text-[15px] font-bold text-navy">Prueba de Ruta y Revisión Visual</p><p class="hidden text-[13px] text-graphite/60 sm:block">En condiciones reales de manejo</p></div>
-          </div>
-          <div class="flex items-center gap-4 border-silver-line py-3 md:py-6 md:border-l md:pl-6">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-navy shadow-soft"><i data-lucide="lock-keyhole" class="h-5 w-5"></i></span>
-            <div><p class="text-[15px] font-bold text-navy">Transacción 100% Segura</p><p class="hidden text-[13px] text-graphite/60 sm:block">Pago verificado y transferencia notarial</p></div>
-          </div>
-        </div>
-      </div>
+    <!-- Lo que revisamos en cada auto -->
+    <section class="border-b border-silver-line bg-white">
+      <ul class="mx-auto grid max-w-7xl px-5 sm:px-8 md:grid-cols-3">
+        <li class="trust"><i data-lucide="scan-line"></i><span><b>Scanner profesional</b> Códigos de falla y kilometraje real</span></li>
+        <li class="trust"><i data-lucide="route"></i><span><b>Prueba de ruta</b> En ciudad y autopista</span></li>
+        <li class="trust"><i data-lucide="landmark"></i><span><b>Pago verificado</b> Antes de firmar en notaría</span></li>
+      </ul>
     </section>
 
     <!-- ============ CATÁLOGO ============ -->
-    <section id="catalogo" class="scroll-mt-20 py-16 sm:py-20">
+    <section id="catalogo" class="scroll-mt-20 bg-white py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end reveal">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div class="max-w-2xl">
-            <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Catálogo</p>
-            <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-navy sm:text-[42px]">Autos disponibles</h2>
-            <p class="mt-3 text-[15px] text-graphite/70">Precio claro, sin "precio por inbox". Cada auto con su sello de inspección.</p>
+            <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">Autos disponibles</h2>
+            <p class="mt-4 text-[16px] text-graphite/75">Cada auto con su precio publicado y su revisión con scanner.</p>
           </div>
           <div class="relative w-full lg:w-[340px]">
             <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-silver"></i>
-            <input id="search" type="search" placeholder="Buscar marca o modelo…" class="w-full rounded-full border border-silver-line bg-white py-3.5 pl-11 pr-4 text-[14px] transition focus:border-navy" aria-label="Buscar en el catálogo" />
+            <input id="search" type="search" placeholder="Buscar marca o modelo" class="field w-full rounded-lg border border-silver-line bg-white py-3.5 pl-11 pr-4 text-[16px] transition focus:border-navy" aria-label="Buscar en el catálogo" />
           </div>
         </div>
 
-        <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo">
-          <button class="chip rounded-full border border-silver-line bg-white px-4 py-2 text-[13px] font-semibold text-graphite transition hover:border-navy" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="chip rounded-full border border-silver-line bg-white px-4 py-2 text-[13px] font-semibold text-graphite transition hover:border-navy" data-filter="SUV" aria-pressed="false">SUV</button>
-          <button class="chip rounded-full border border-silver-line bg-white px-4 py-2 text-[13px] font-semibold text-graphite transition hover:border-navy" data-filter="Hatchback" aria-pressed="false">Hatchback</button>
-          <span id="resultCount" class="ml-auto self-center text-[13px] text-graphite/60"></span>
+        <div class="mt-8 flex flex-wrap items-center gap-2 border-b border-silver-line pb-5" role="group" aria-label="Filtrar por tipo">
+          <button class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="chip" data-filter="SUV" aria-pressed="false">SUV</button>
+          <button class="chip" data-filter="Hatchback" aria-pressed="false">Hatchback</button>
+          <span id="resultCount" class="ml-auto text-[14px] text-graphite/70"></span>
         </div>
 
-        <div id="grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
-        <div id="empty" class="hidden rounded-3xl border border-dashed border-silver bg-white py-16 text-center">
-          <i data-lucide="search-x" class="mx-auto h-8 w-8 text-silver"></i>
-          <p class="mt-3 font-semibold text-navy">No encontramos autos con esa búsqueda</p>
-          <p class="mt-1 text-[14px] text-graphite/60">Escríbenos y te avisamos cuando llegue uno.</p>
+        <div id="grid" class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="empty" class="hidden border border-dashed border-silver py-16 text-center">
+          <p class="font-semibold text-navy">No hay autos con esa búsqueda.</p>
+          <p class="mt-1 text-[15px] text-graphite/70">Escríbenos por WhatsApp y te avisamos cuando llegue uno.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ CÓMO FUNCIONA ============ -->
-    <section id="como-funciona" class="scroll-mt-20 bg-silver-soft py-20 sm:py-28">
+    <!-- ============ CONSIGNACIÓN: tres pasos sobre una calzada ============ -->
+    <section id="como-funciona" class="scroll-mt-20 bg-concrete py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end reveal">
-          <div class="max-w-2xl">
-            <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Proceso</p>
-            <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-navy sm:text-[42px]">¿Cómo funciona la Consignación Virtual?</h2>
-          </div>
-          <p class="max-w-sm text-[15px] leading-relaxed text-graphite/70">Tres pasos claros. Tú decides el precio con nuestra asesoría; nosotros hacemos el trabajo pesado.</p>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px] lg:col-span-7">Consignación virtual: tu auto se vende y tú lo sigues usando.</h2>
+          <p class="text-[16px] leading-relaxed text-graphite/75 lg:col-span-5">Tú decides el precio con nuestra asesoría. Nosotros hacemos el resto, y solo traes el auto cuando hay una visita confirmada.</p>
         </div>
 
-        <ol class="relative mt-14 grid gap-5 lg:grid-cols-3">
-          <li class="reveal relative rounded-3xl bg-white p-8 shadow-soft">
-            <div class="flex items-center justify-between">
-              <span class="text-[13px] font-bold tracking-brand text-silver">PASO 01</span>
-              <span class="grid h-11 w-11 place-items-center rounded-xl bg-navy text-white"><i data-lucide="camera" class="h-5 w-5"></i></span>
-            </div>
-            <h3 class="mt-8 text-[21px] font-bold text-navy">Evaluamos y producimos tu auto</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-graphite/70">Chequeo con scanner profesional, prueba de ruta y una sesión de fotos que hace que tu auto destaque en cualquier plataforma.</p>
-            <ul class="mt-6 space-y-2 text-[14px] text-graphite/80">
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Diagnóstico OBD y kilometraje real</li>
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Fotos profesionales</li>
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Precio sugerido según mercado</li>
-            </ul>
+        <ol class="road mt-14">
+          <li>
+            <span class="road-n">1</span>
+            <h3>Revisamos y fotografiamos tu auto</h3>
+            <p>Diagnóstico con scanner, prueba de ruta y una sesión de fotos. Te sugerimos un precio según el mercado.</p>
           </li>
-          <li class="reveal relative rounded-3xl bg-white p-8 shadow-soft">
-            <div class="flex items-center justify-between">
-              <span class="text-[13px] font-bold tracking-brand text-silver">PASO 02</span>
-              <span class="grid h-11 w-11 place-items-center rounded-xl bg-navy text-white"><i data-lucide="car-front" class="h-5 w-5"></i></span>
-            </div>
-            <h3 class="mt-8 text-[21px] font-bold text-navy">Sigues usando tu auto</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-graphite/70">Lo publicamos con precio claro en pantalla y filtramos a cada interesado. Tú no contestas mensajes ni atiendes curiosos.</p>
-            <ul class="mt-6 space-y-2 text-[14px] text-graphite/80">
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Publicación en portales y redes</li>
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Filtro de compradores reales</li>
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Reporte de avance semanal</li>
-            </ul>
+          <li>
+            <span class="road-n">2</span>
+            <h3>Lo publicamos y filtramos interesados</h3>
+            <p>Precio a la vista en portales y redes. Contestamos cada mensaje y solo agendamos compradores reales.</p>
           </li>
-          <li class="reveal relative rounded-3xl bg-white p-8 shadow-soft">
-            <div class="flex items-center justify-between">
-              <span class="text-[13px] font-bold tracking-brand text-silver">PASO 03</span>
-              <span class="grid h-11 w-11 place-items-center rounded-xl bg-navy text-white"><i data-lucide="file-check-2" class="h-5 w-5"></i></span>
-            </div>
-            <h3 class="mt-8 text-[21px] font-bold text-navy">Vendemos sin riesgos</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-graphite/70">Coordinamos visitas seguras, validamos el pago y gestionamos toda la transferencia. Protección total para vendedor y comprador.</p>
-            <ul class="mt-6 space-y-2 text-[14px] text-graphite/80">
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Visitas con cita y en punto seguro</li>
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Pago confirmado antes de firmar</li>
-              <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-navy"></i>Transferencia y papeles al día</li>
-            </ul>
+          <li>
+            <span class="road-n">3</span>
+            <h3>Cerramos la venta contigo</h3>
+            <p>Visita con cita en un punto seguro, pago confirmado en tu cuenta y transferencia en notaría.</p>
           </li>
         </ol>
       </div>
     </section>
 
     <!-- ============ INSPECCIÓN ============ -->
-    <section id="inspeccion" class="scroll-mt-20 py-20 sm:py-28">
+    <section id="inspeccion" class="scroll-mt-20 bg-white py-16 sm:py-24">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-5 reveal">
-          <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Nuestro diferenciador</p>
-          <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-navy sm:text-[42px]">Nuestro Estándar de Inspección</h2>
-          <p class="mt-5 text-[16px] leading-relaxed text-graphite/75">Todos los autos que ofrecemos —consignados o de stock propio— pasan por <strong class="text-navy">3 filtros obligatorios</strong>. Si un auto no los aprueba, no se publica.</p>
-
-          <div class="mt-8 rounded-3xl bg-navy p-7 text-white">
-            <div class="flex items-center gap-3">
-              <span class="grid h-12 w-12 place-items-center rounded-full border-2 border-white/30"><i data-lucide="scan-line" class="h-6 w-6"></i></span>
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-brand text-silver">Sello</p>
-                <p class="text-[20px] font-extrabold tracking-tight">Inspeccionado con Scanner</p>
-              </div>
-            </div>
-            <p class="mt-4 text-[14px] leading-relaxed text-white/70">Grabamos el diagnóstico en video: conectamos el scanner frente a cámara y mostramos el resultado sin cortes. Lo puedes ver antes de agendar.</p>
+        <div class="lg:col-span-5">
+          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">Si no pasa la revisión, no se publica.</h2>
+          <p class="mt-5 text-[16px] leading-relaxed text-graphite/75">Cada auto que ofrecemos, consignado o propio, pasa por tres revisiones antes de salir al catálogo.</p>
+          <div class="mt-8 rounded-md bg-navy p-7 text-white">
+            <p class="wide text-[19px] font-bold">Diagnóstico grabado en video</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/75">Conectamos el scanner frente a la cámara y mostramos el resultado sin cortes. Pídelo antes de agendar una visita.</p>
           </div>
         </div>
 
-        <div class="space-y-4 lg:col-span-7">
-          <article class="reveal group flex gap-6 rounded-3xl border border-silver-line p-7 transition hover:border-navy/30 hover:shadow-soft">
-            <span class="text-[44px] font-extrabold leading-none text-silver-line transition group-hover:text-silver">01</span>
-            <div>
-              <div class="flex items-center gap-2"><i data-lucide="cpu" class="h-5 w-5 text-navy"></i><h3 class="text-[19px] font-bold text-navy">Diagnóstico con Scanner Profesional</h3></div>
-              <p class="mt-2 text-[15px] leading-relaxed text-graphite/70">Lectura de módulos electrónicos, códigos de falla activos e históricos, sensores y verificación cruzada del kilometraje para detectar adulteraciones.</p>
-            </div>
-          </article>
-          <article class="reveal group flex gap-6 rounded-3xl border border-silver-line p-7 transition hover:border-navy/30 hover:shadow-soft">
-            <span class="text-[44px] font-extrabold leading-none text-silver-line transition group-hover:text-silver">02</span>
-            <div>
-              <div class="flex items-center gap-2"><i data-lucide="gauge" class="h-5 w-5 text-navy"></i><h3 class="text-[19px] font-bold text-navy">Prueba de Ruta en condiciones reales</h3></div>
-              <p class="mt-2 text-[15px] leading-relaxed text-graphite/70">Ciudad y autopista: motor, caja de cambios, frenos, dirección, suspensión y ruidos. Evaluamos cómo se comporta el auto de verdad, no solo en el estacionamiento.</p>
-            </div>
-          </article>
-          <article class="reveal group flex gap-6 rounded-3xl border border-silver-line p-7 transition hover:border-navy/30 hover:shadow-soft">
-            <span class="text-[44px] font-extrabold leading-none text-silver-line transition group-hover:text-silver">03</span>
-            <div>
-              <div class="flex items-center gap-2"><i data-lucide="file-search" class="h-5 w-5 text-navy"></i><h3 class="text-[19px] font-bold text-navy">Inspección Visual y Documental</h3></div>
-              <p class="mt-2 text-[15px] leading-relaxed text-graphite/70">Estado real de pintura, carrocería e interior. Revisión de padrón, multas, prendas, revisión técnica y permiso de circulación al día.</p>
-            </div>
-          </article>
-        </div>
+        <dl class="checks lg:col-span-7">
+          <div>
+            <dt><i data-lucide="cpu"></i>Scanner profesional</dt>
+            <dd>Lectura de módulos electrónicos, códigos de falla activos e históricos, sensores y verificación cruzada del kilometraje para detectar adulteraciones.</dd>
+          </div>
+          <div>
+            <dt><i data-lucide="gauge"></i>Prueba de ruta</dt>
+            <dd>Ciudad y autopista: motor, caja, frenos, dirección, suspensión y ruidos. Cómo anda el auto de verdad, no solo estacionado.</dd>
+          </div>
+          <div>
+            <dt><i data-lucide="file-search"></i>Revisión visual y de papeles</dt>
+            <dd>Pintura, carrocería e interior. Padrón, multas, prendas, revisión técnica y permiso de circulación al día.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- ============ POR QUÉ (pain points) ============ -->
-    <section class="bg-silver-soft py-20 sm:py-28">
+    <!-- ============ POR TU CUENTA VS. CON UG MOTORS ============ -->
+    <section class="bg-concrete py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="max-w-2xl reveal">
-          <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Por qué UG Motors</p>
-          <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-navy sm:text-[42px]">Vender un auto por tu cuenta hoy es un riesgo. Con nosotros, no.</h2>
-        </div>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
-          <div class="reveal rounded-3xl border border-silver-line p-7">
-            <p class="text-[13px] font-semibold text-graphite/50 line-through decoration-silver">Vales vista falsos y transferencias que nunca llegan</p>
-            <p class="mt-3 text-[18px] font-bold text-navy">Validamos cada pago antes de firmar.</p>
-            <p class="mt-2 text-[14px] leading-relaxed text-graphite/70">El dinero se confirma en cuenta antes de la transferencia en notaría. Sin excepciones.</p>
+        <h2 class="wide max-w-3xl text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">Vender por tu cuenta tiene riesgos. Con nosotros, no.</h2>
+        <div class="compare mt-12">
+          <div class="compare-head"><span>Vendiendo por tu cuenta</span><span>Con UG Motors</span></div>
+          <div class="compare-row">
+            <p class="bad">Vales vista falsos y transferencias que nunca llegan</p>
+            <p class="good"><b>Validamos cada pago antes de firmar.</b> El dinero se confirma en tu cuenta antes de ir a la notaría.</p>
           </div>
-          <div class="reveal rounded-3xl border border-silver-line p-7">
-            <p class="text-[13px] font-semibold text-graphite/50 line-through decoration-silver">Desconocidos en la puerta de tu casa</p>
-            <p class="mt-3 text-[18px] font-bold text-navy">Visitas filtradas y en punto seguro.</p>
-            <p class="mt-2 text-[14px] leading-relaxed text-graphite/70">Solo compradores calificados, identificados y con cita coordinada por nuestro equipo.</p>
+          <div class="compare-row">
+            <p class="bad">Desconocidos en la puerta de tu casa</p>
+            <p class="good"><b>Visitas filtradas y en un punto seguro.</b> Solo compradores identificados, con cita coordinada por nosotros.</p>
           </div>
-          <div class="reveal rounded-3xl border border-silver-line p-7">
-            <p class="text-[13px] font-semibold text-graphite/50 line-through decoration-silver">Dejar el auto botado 2 meses en una automotora</p>
-            <p class="mt-3 text-[18px] font-bold text-navy">Lo sigues usando mientras lo vendemos.</p>
-            <p class="mt-2 text-[14px] leading-relaxed text-graphite/70">Para trabajar, llevar a los niños o moverte. Solo lo traes cuando hay una visita confirmada.</p>
+          <div class="compare-row">
+            <p class="bad">Dejar el auto dos meses en una automotora</p>
+            <p class="good"><b>Lo sigues usando mientras lo vendemos.</b> Para trabajar o llevar a los niños. Lo traes solo cuando hay visita.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ COMPRAMOS TU AUTO ============ -->
-    <section id="compramos" class="scroll-mt-20 py-20 sm:py-28">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="reveal relative overflow-hidden rounded-[32px] bg-navy px-7 py-14 sm:px-14 sm:py-20">
-          <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-white/10"></div>
-          <div class="pointer-events-none absolute -right-8 -top-8 h-64 w-64 rounded-full border border-white/10"></div>
-          <div class="relative grid items-center gap-10 lg:grid-cols-12">
-            <div class="lg:col-span-7">
-              <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Compra directa</p>
-              <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-white sm:text-[44px]">También compramos tu auto.</h2>
-              <p class="mt-5 max-w-xl text-[16px] leading-relaxed text-white/70">Tasa tu auto aquí mismo y recibe nuestra oferta final en minutos. Pagamos el mismo día, sin esperar compradores.</p>
-              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#contacto" data-mode="vender" class="js-mode inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-[15px] font-semibold text-navy transition hover:bg-silver-soft">
-                  Tasar mi auto <i data-lucide="arrow-down" class="h-4 w-4"></i>
-                </a>
-              </div>
-            </div>
-            <ul class="grid gap-3 lg:col-span-5">
-              <li class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-[15px] font-semibold text-white"><i data-lucide="timer" class="h-5 w-5 shrink-0 text-silver"></i>Oferta final en minutos</li>
-              <li class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-[15px] font-semibold text-white"><i data-lucide="banknote" class="h-5 w-5 shrink-0 text-silver"></i>Pago el mismo día</li>
-              <li class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-[15px] font-semibold text-white"><i data-lucide="file-check-2" class="h-5 w-5 shrink-0 text-silver"></i>Nos encargamos de la transferencia</li>
-            </ul>
-          </div>
+    <section id="compramos" class="asphalt relative scroll-mt-16 overflow-hidden py-16 text-white sm:py-24">
+      <div class="relative mx-auto grid max-w-7xl items-end gap-10 px-5 sm:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="wide text-[34px] font-extrabold leading-[1.02] sm:text-[52px]">También compramos tu auto.</h2>
+          <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-white/75">Si prefieres no esperar compradores, te hacemos una oferta y pagamos el mismo día. Nosotros hacemos la transferencia.</p>
+          <a href="#contacto" data-mode="vender" class="js-mode btn-light mt-8">Pedir una oferta</a>
         </div>
+        <ul class="buy-list lg:col-span-5">
+          <li><i data-lucide="timer"></i>Oferta en minutos</li>
+          <li><i data-lucide="banknote"></i>Pago el mismo día</li>
+          <li><i data-lucide="file-check-2"></i>Transferencia por nuestra cuenta</li>
+        </ul>
       </div>
     </section>
 
     <!-- ============ TASACIÓN CON EJECUTIVO / CONTACTO ============ -->
-    <section id="contacto" class="scroll-mt-20 pb-24 sm:pb-32">
+    <section id="contacto" class="scroll-mt-20 border-t border-silver-line bg-white py-16 sm:py-24">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div class="lg:col-span-5 reveal">
-          <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Tasación personalizada</p>
-          <h2 class="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-navy sm:text-[42px]">¿Cuánto vale tu auto? Te lo decimos en minutos.</h2>
+          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">¿Cuánto vale tu auto? Te lo decimos en minutos.</h2>
           <p class="mt-5 text-[16px] leading-relaxed text-graphite/75">Ingresa marca, modelo, versión, año y kilometraje de tu auto. Un ejecutivo de nuestro equipo revisa el mercado para tu versión exacta y te contacta con el precio por llamada o WhatsApp, como prefieras.</p>
 
           <ol class="mt-9 space-y-0">
             <li class="relative flex gap-4 pb-7">
               <span class="absolute left-5 top-11 h-[calc(100%-2.75rem)] w-px bg-silver-line"></span>
-              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-white"><i data-lucide="car-front" class="h-5 w-5"></i></span>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-navy text-white"><i data-lucide="car-front" class="h-5 w-5"></i></span>
               <div><p class="text-[15px] font-bold text-navy">Nos cuentas de tu auto</p><p class="text-[13px] text-graphite/60">Versión, año y kilometraje. Toma menos de 30 segundos.</p></div>
             </li>
             <li class="relative flex gap-4 pb-7">
               <span class="absolute left-5 top-11 h-[calc(100%-2.75rem)] w-px bg-silver-line"></span>
-              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-silver-soft text-navy"><i data-lucide="user-round-check" class="h-5 w-5"></i></span>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-silver-soft text-navy"><i data-lucide="user-round-check" class="h-5 w-5"></i></span>
               <div><p class="text-[15px] font-bold text-navy">Una persona real te contacta en minutos</p><p class="text-[13px] text-graphite/60">Por llamada o WhatsApp, tú eliges.</p></div>
             </li>
             <li class="relative flex gap-4">
-              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-silver-soft text-navy"><i data-lucide="badge-check" class="h-5 w-5"></i></span>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-silver-soft text-navy"><i data-lucide="badge-check" class="h-5 w-5"></i></span>
               <div><p class="text-[15px] font-bold text-navy">Valor definitivo en máximo 10 minutos</p><p class="text-[13px] text-graphite/60">Sin compromiso y sin costo.</p></div>
             </li>
           </ol>
         </div>
 
         <div class="lg:col-span-7 reveal">
-          <form id="leadForm" class="scroll-mt-24 overflow-hidden rounded-[28px] border border-silver-line bg-white shadow-soft" novalidate>
+          <form id="leadForm" class="scroll-mt-24 overflow-hidden rounded-lg border border-silver-line bg-white shadow-soft" novalidate>
             <!-- Indicador de pasos -->
             <div class="flex items-center gap-3 border-b border-silver-line px-6 py-4 sm:px-9">
               <div class="flex flex-1 items-center gap-2">
@@ -446,14 +444,14 @@
                 <div class="mt-3 grid gap-3 sm:grid-cols-2">
                   <label class="radio-card cursor-pointer">
                     <input type="radio" name="tipo" value="Quiero Consignar" class="sr-only" checked />
-                    <div class="flex items-start gap-3 rounded-2xl border border-silver-line p-4 transition">
+                    <div class="flex items-start gap-3 rounded-md border border-silver-line p-4 transition">
                       <span class="dot mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-silver"></span>
                       <span><span class="block text-[15px] font-bold text-navy">Quiero Consignar</span><span class="text-[13px] text-graphite/60">Mejor precio, sigo usando mi auto</span></span>
                     </div>
                   </label>
                   <label class="radio-card cursor-pointer">
                     <input type="radio" name="tipo" value="Quiero Vender Directo" class="sr-only" />
-                    <div class="flex items-start gap-3 rounded-2xl border border-silver-line p-4 transition">
+                    <div class="flex items-start gap-3 rounded-md border border-silver-line p-4 transition">
                       <span class="dot mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-silver"></span>
                       <span><span class="block text-[15px] font-bold text-navy">Quiero Vender Directo</span><span class="text-[13px] text-graphite/60">Pago rápido, liquidez inmediata</span></span>
                     </div>
@@ -469,39 +467,39 @@
               <div class="mt-6 grid gap-4 sm:grid-cols-2">
                 <label id="wrapPatente" class="hidden sm:col-span-2">
                   <span class="text-[13px] font-semibold text-navy">Patente</span>
-                  <input id="tPatente" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="BBCD12" class="field mt-2 w-full rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[18px] font-bold uppercase tracking-[0.2em] transition placeholder:font-normal placeholder:tracking-normal focus:border-navy focus:bg-white" />
+                  <input id="tPatente" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="BBCD12" class="field mt-2 w-full rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[18px] font-bold uppercase tracking-[0.2em] transition placeholder:font-normal placeholder:tracking-normal focus:border-navy focus:bg-white" />
                   <span class="mt-1.5 block text-[12px] text-graphite/50">Identificamos marca, modelo, versión y año automáticamente.</span>
                 </label>
                 <div id="modoModelo" class="contents">
                 <label class="block">
                   <span class="text-[13px] font-semibold text-navy">Marca</span>
                   <div class="relative mt-2">
-                    <select id="tMarca" class="field w-full appearance-none rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white"><option value="">Selecciona</option></select>
+                    <select id="tMarca" class="field w-full appearance-none rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white"><option value="">Selecciona</option></select>
                     <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-silver"></i>
                   </div>
                 </label>
                 <label id="wrapModelo" class="block">
                   <span class="text-[13px] font-semibold text-navy">Modelo</span>
                   <div class="relative mt-2">
-                    <select id="tModelo" disabled class="field w-full appearance-none rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white disabled:opacity-50"><option value="">Primero elige marca</option></select>
+                    <select id="tModelo" disabled class="field w-full appearance-none rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white disabled:opacity-50"><option value="">Primero elige marca</option></select>
                     <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-silver"></i>
                   </div>
                 </label>
                 <label id="wrapVersion" class="block sm:col-span-2">
                   <span class="text-[13px] font-semibold text-navy">Versión</span>
                   <div class="relative mt-2">
-                    <select id="tVersion" disabled class="field w-full appearance-none rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white disabled:opacity-50"><option value="">Primero elige modelo</option></select>
+                    <select id="tVersion" disabled class="field w-full appearance-none rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white disabled:opacity-50"><option value="">Primero elige modelo</option></select>
                     <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-silver"></i>
                   </div>
                 </label>
                 <label id="wrapManual" class="hidden sm:col-span-2">
                   <span class="text-[13px] font-semibold text-navy">Marca, modelo y versión</span>
-                  <input id="tManual" placeholder="Ej: Jeep Compass 2.4 Limited 4x4" class="field mt-2 w-full rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[15px] transition focus:border-navy focus:bg-white" />
+                  <input id="tManual" placeholder="Ej: Jeep Compass 2.4 Limited 4x4" class="field mt-2 w-full rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[15px] transition focus:border-navy focus:bg-white" />
                 </label>
                 <label class="block">
                   <span class="text-[13px] font-semibold text-navy">Año</span>
                   <div class="relative mt-2">
-                    <select id="tAnio" class="field w-full appearance-none rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white"><option value="">Selecciona</option></select>
+                    <select id="tAnio" class="field w-full appearance-none rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-10 text-[15px] transition focus:border-navy focus:bg-white"><option value="">Selecciona</option></select>
                     <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-silver"></i>
                   </div>
                 </label>
@@ -509,16 +507,16 @@
                 <label id="wrapKm" class="block">
                   <span class="text-[13px] font-semibold text-navy">Kilometraje</span>
                   <div class="relative mt-2">
-                    <input id="tKm" inputmode="numeric" placeholder="Ej: 45.000" class="field w-full rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-12 text-[15px] transition focus:border-navy focus:bg-white" />
+                    <input id="tKm" inputmode="numeric" placeholder="Ej: 45.000" class="field w-full rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 pr-12 text-[15px] transition focus:border-navy focus:bg-white" />
                     <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[13px] text-silver">km</span>
                   </div>
                 </label>
               </div>
 
               <p id="err1" class="mt-4 hidden text-[13px] font-medium text-red-600">Completa los datos de tu auto para calcular.</p>
-              <p id="errPat" class="mt-4 hidden rounded-xl bg-silver-soft px-4 py-3 text-[13px] font-medium text-navy"></p>
+              <p id="errPat" class="mt-4 hidden rounded-md bg-silver-soft px-4 py-3 text-[13px] font-medium text-navy"></p>
 
-              <button type="button" id="tCalc" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-navy-600">
+              <button type="button" id="tCalc" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-navy-600">
                 Continuar <i data-lucide="arrow-right" class="h-4 w-4"></i>
               </button>
               <p class="mt-3 text-center text-[12px] text-graphite/50">Gratis y sin compromiso. Toma menos de 30 segundos.</p>
@@ -539,9 +537,9 @@
 
             <!-- PASO 2: resultado + contacto -->
             <div id="step2" class="hidden p-6 sm:p-9">
-              <div class="flex items-start justify-between gap-4 rounded-2xl bg-silver-soft px-5 py-4">
+              <div class="flex items-start justify-between gap-4 rounded-md bg-silver-soft px-5 py-4">
                 <div>
-                  <p class="text-[11px] font-bold uppercase tracking-brand text-silver">Tu auto</p>
+                  <p class="text-[13px] font-semibold text-graphite/70">Tu auto</p>
                   <p id="rCar" class="mt-1 text-[15px] font-bold text-navy"></p>
                   <p id="rMeta" class="text-[13px] text-graphite/60"></p>
                 </div>
@@ -550,19 +548,19 @@
 
               <!-- Resultados -->
               <div id="rResults" class="mt-5 grid gap-3 sm:grid-cols-2">
-                <button type="button" data-intent="Quiero Consignar" class="price-card rounded-2xl border border-silver-line p-5 text-left transition">
+                <button type="button" data-intent="Quiero Consignar" class="price-card rounded-md border border-silver-line p-5 text-left transition">
                   <div class="flex items-center justify-between">
                     <p class="text-[12px] font-bold uppercase tracking-wider text-silver">Consignación</p>
-                    <span class="pick hidden rounded-full bg-navy px-2 py-0.5 text-[10px] font-bold text-white">TU ELECCIÓN</span>
+                    <span class="pick hidden rounded-lg bg-navy px-2 py-0.5 text-[10px] font-bold text-white">TU ELECCIÓN</span>
                   </div>
                   <p class="mt-1 text-[13px] text-graphite/60">Precio de venta estimado</p>
                   <p id="rMercado" class="mt-3 text-[22px] font-extrabold leading-tight tracking-tight text-navy sm:text-[24px]"></p>
                   <p class="mt-2 text-[12px] text-graphite/60">Sigues usando tu auto mientras lo vendemos.</p>
                 </button>
-                <button type="button" data-intent="Quiero Vender Directo" class="price-card rounded-2xl border border-silver-line p-5 text-left transition">
+                <button type="button" data-intent="Quiero Vender Directo" class="price-card rounded-md border border-silver-line p-5 text-left transition">
                   <div class="flex items-center justify-between">
                     <p class="text-[12px] font-bold uppercase tracking-wider text-silver">Compra directa</p>
-                    <span class="pick hidden rounded-full bg-navy px-2 py-0.5 text-[10px] font-bold text-white">TU ELECCIÓN</span>
+                    <span class="pick hidden rounded-lg bg-navy px-2 py-0.5 text-[10px] font-bold text-white">TU ELECCIÓN</span>
                   </div>
                   <p class="mt-1 text-[13px] text-graphite/60">Oferta referencial UG Motors</p>
                   <p id="rCompra" class="mt-3 text-[22px] font-extrabold leading-tight tracking-tight text-navy sm:text-[24px]"></p>
@@ -571,7 +569,7 @@
               </div>
 
               <!-- Sin referencia (marca/modelo no listado) -->
-              <div id="rManual" class="mt-5 hidden rounded-2xl border border-dashed border-silver p-5">
+              <div id="rManual" class="mt-5 hidden rounded-md border border-dashed border-silver p-5">
                 <p class="flex items-center gap-2 text-[15px] font-bold text-navy"><i data-lucide="user-round-search" class="h-5 w-5"></i>Tasación personalizada con un ejecutivo</p>
                 <p class="mt-1 text-[13px] text-graphite/70">Un ejecutivo revisará el mercado para tu versión exacta y te contactará con el precio en no más de 10 minutos.</p>
               </div>
@@ -589,11 +587,11 @@
               <div class="mt-5 grid gap-4 sm:grid-cols-2">
                 <label class="block">
                   <span class="text-[13px] font-semibold text-navy">Nombre</span>
-                  <input name="nombre" autocomplete="name" placeholder="Tu nombre" class="field mt-2 w-full rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[15px] transition focus:border-navy focus:bg-white" />
+                  <input name="nombre" autocomplete="name" placeholder="Tu nombre" class="field mt-2 w-full rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[15px] transition focus:border-navy focus:bg-white" />
                 </label>
                 <label class="block">
                   <span class="text-[13px] font-semibold text-navy">Teléfono</span>
-                  <input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" class="field mt-2 w-full rounded-xl border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[15px] transition focus:border-navy focus:bg-white" />
+                  <input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" class="field mt-2 w-full rounded-md border border-silver-line bg-silver-soft/50 px-4 py-3.5 text-[15px] transition focus:border-navy focus:bg-white" />
                 </label>
               </div>
 
@@ -602,7 +600,7 @@
                 <div class="mt-3 grid grid-cols-2 gap-3">
                   <label class="radio-card cursor-pointer">
                     <input type="radio" name="via" value="WhatsApp" class="sr-only" checked />
-                    <div class="flex items-center gap-3 rounded-2xl border border-silver-line p-4 transition">
+                    <div class="flex items-center gap-3 rounded-md border border-silver-line p-4 transition">
                       <span class="dot h-4 w-4 shrink-0 rounded-full border-2 border-silver"></span>
                       <i data-lucide="message-circle" class="h-4 w-4 text-navy"></i>
                       <span class="text-[15px] font-bold text-navy">WhatsApp</span>
@@ -610,7 +608,7 @@
                   </label>
                   <label class="radio-card cursor-pointer">
                     <input type="radio" name="via" value="Llamada" class="sr-only" />
-                    <div class="flex items-center gap-3 rounded-2xl border border-silver-line p-4 transition">
+                    <div class="flex items-center gap-3 rounded-md border border-silver-line p-4 transition">
                       <span class="dot h-4 w-4 shrink-0 rounded-full border-2 border-silver"></span>
                       <i data-lucide="phone" class="h-4 w-4 text-navy"></i>
                       <span class="text-[15px] font-bold text-navy">Llamada</span>
@@ -621,7 +619,7 @@
 
               <p id="err2" class="mt-4 hidden text-[13px] font-medium text-red-600">Ingresa tu nombre y un teléfono válido.</p>
 
-              <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-navy-600">
+              <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-navy-600">
                 Quiero que me contacten <i data-lucide="arrow-right" class="h-4 w-4"></i>
               </button>
               <p class="mt-3 text-center text-[12px] leading-relaxed text-graphite/50">
@@ -632,13 +630,13 @@
           </form>
 
           <!-- Éxito -->
-          <div id="formOk" class="hidden rounded-[28px] border border-silver-line bg-white p-8 text-center shadow-soft sm:p-10">
+          <div id="formOk" class="hidden rounded-lg border border-silver-line bg-white p-8 text-center shadow-soft sm:p-10">
             <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-emerald-600"><i data-lucide="check" class="h-7 w-7"></i></span>
             <h3 id="okTitle" class="mt-5 text-[22px] font-bold text-navy"></h3>
             <p id="okText" class="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-graphite/70"></p>
             <div class="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-3 text-left">
-              <div class="rounded-2xl bg-silver-soft p-4"><p class="text-[11px] font-bold uppercase tracking-wider text-silver">Contacto</p><p class="mt-1 text-[15px] font-bold text-navy">En minutos</p></div>
-              <div class="rounded-2xl bg-silver-soft p-4"><p class="text-[11px] font-bold uppercase tracking-wider text-silver">Valor definitivo</p><p class="mt-1 text-[15px] font-bold text-navy">Máx. 10 min</p></div>
+              <div class="rounded-md bg-silver-soft p-4"><p class="text-[11px] font-bold uppercase tracking-wider text-silver">Contacto</p><p class="mt-1 text-[15px] font-bold text-navy">En minutos</p></div>
+              <div class="rounded-md bg-silver-soft p-4"><p class="text-[11px] font-bold uppercase tracking-wider text-silver">Valor definitivo</p><p class="mt-1 text-[15px] font-bold text-navy">Máx. 10 min</p></div>
             </div>
             <a id="okWa" href="#" target="_blank" rel="noopener" class="mt-6 hidden text-[13px] font-semibold text-navy underline underline-offset-4">¿No enviaste tu solicitud? Toca aquí para elegir asesor por WhatsApp</a>
             <div><button id="formReset" type="button" class="mt-5 text-[14px] font-semibold text-navy underline underline-offset-4">Hacer otra tasación</button></div>
@@ -649,51 +647,51 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="border-t border-silver-line bg-silver-soft">
+  <footer class="asphalt text-white">
     <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-4">
       <div class="md:col-span-2">
         <div class="flex items-center gap-3">
           <svg class="wheel-logo block h-10 w-10 shrink-0 text-navy" aria-hidden="true"><use href="#ug-wheel"/></svg>
-          <svg class="block h-[17px] w-[172px] text-navy" role="img" aria-label="UG Motors"><use href="#ug-word"/></svg>
+          <svg class="block h-[17px] w-[172px] text-white" role="img" aria-label="UG Motors"><use href="#ug-word"/></svg>
         </div>
-        <p class="mt-5 max-w-sm text-[14px] leading-relaxed text-graphite/60">Consignación virtual y compra directa de vehículos. Transparencia total, inspección profesional y ventas sin riesgos.</p>
+        <p class="mt-5 max-w-sm text-[15px] leading-relaxed text-white/70">Consignación virtual y compra directa de autos en la Quinta Región.</p>
       </div>
       <div>
-        <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Contacto</p>
-        <ul class="mt-4 space-y-3 text-[14px] text-graphite/80">
-          <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-navy"></i><a href="tel:+56982502791" class="hover:text-navy">+56 9 8250 2791</a><span class="text-graphite/50">· David</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-navy"></i><a href="tel:+56969077119" class="hover:text-navy">+56 9 6907 7119</a><span class="text-graphite/50">· José</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="mail" class="h-4 w-4 text-navy"></i><a href="mailto:ugmotorscl@gmail.com" class="hover:text-navy">ugmotorscl@gmail.com</a></li>
-          <li class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4 text-navy"></i>Quinta Región, Chile</li>
+        <p class="text-[15px] font-bold">Contacto</p>
+        <ul class="mt-4 space-y-3 text-[15px] text-white/75">
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-silver"></i><a href="tel:+56982502791" class="hover:text-white">+56 9 8250 2791</a><span class="text-white/50">David</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-silver"></i><a href="tel:+56969077119" class="hover:text-white">+56 9 6907 7119</a><span class="text-white/50">José</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="h-4 w-4 text-silver"></i><a href="mailto:ugmotorscl@gmail.com" class="hover:text-white">ugmotorscl@gmail.com</a></li>
+          <li class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4 text-silver"></i>Quinta Región, Chile</li>
         </ul>
       </div>
       <div>
-        <p class="text-[12px] font-bold uppercase tracking-brand text-silver">Síguenos</p>
+        <p class="text-[15px] font-bold">Síguenos</p>
         <div class="mt-4 flex gap-2">
-          <a href="https://www.instagram.com/ugmotors.cl/" target="_blank" rel="noopener" aria-label="Instagram de UG Motors" class="grid h-10 w-10 place-items-center rounded-full border border-silver-line bg-white text-navy transition hover:border-navy">
+          <a href="https://www.instagram.com/ugmotors.cl/" target="_blank" rel="noopener" aria-label="Instagram de UG Motors" class="grid h-11 w-11 place-items-center rounded-lg border border-white/20 transition hover:border-white">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
           </a>
-          <a href="https://www.tiktok.com/@daviu.ugalde" target="_blank" rel="noopener" aria-label="TikTok de UG Motors" class="grid h-10 w-10 place-items-center rounded-full border border-silver-line bg-white text-navy transition hover:border-navy">
+          <a href="https://www.tiktok.com/@daviu.ugalde" target="_blank" rel="noopener" aria-label="TikTok de UG Motors" class="grid h-11 w-11 place-items-center rounded-lg border border-white/20 transition hover:border-white">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.06A5.69 5.69 0 0 0 4.17 15.3 5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.68-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
           </a>
         </div>
-        <p class="mt-4 text-[13px] text-graphite/60">Mira nuestros diagnósticos con scanner en video.</p>
+        <p class="mt-4 text-[14px] text-white/60">Mira nuestros diagnósticos con scanner en video.</p>
       </div>
     </div>
-    <div class="border-t border-silver-line">
-      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[12px] text-graphite/50 sm:flex-row sm:justify-between sm:px-8">
-        <p>© <span id="year"></span> UG Motors. Todos los derechos reservados.</p>
-        <p class="flex gap-4"><button type="button" class="js-privacy hover:text-navy">Política de privacidad</button><span>Imágenes referenciales.</span></p>
+    <div class="border-t border-white/10">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-white/55 sm:flex-row sm:justify-between sm:px-8">
+        <p>© <span id="year"></span> UG Motors</p>
+        <p class="flex gap-4"><button type="button" class="js-privacy underline-offset-4 hover:text-white hover:underline">Política de privacidad</button><span>Imágenes referenciales.</span></p>
       </div>
     </div>
   </footer>
 
   <!-- ============ POLÍTICA DE PRIVACIDAD ============ -->
-  <dialog id="privacidad" class="w-[calc(100%-2rem)] max-w-2xl rounded-[24px] p-0 text-graphite shadow-lift backdrop:bg-navy-900/60" aria-labelledby="privTitle">
+  <dialog id="privacidad" class="w-[calc(100%-2rem)] max-w-2xl rounded-lg p-0 text-graphite shadow-lift backdrop:bg-navy-900/60" aria-labelledby="privTitle">
     <div class="max-h-[85vh] overflow-y-auto p-7 sm:p-9">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="text-[12px] font-bold uppercase tracking-brand text-silver">UG Motors</p>
+          <p class="text-[13px] font-semibold text-graphite/70">UG Motors</p>
           <h2 id="privTitle" class="mt-2 text-[24px] font-extrabold tracking-tight text-navy">Política de privacidad</h2>
         </div>
         <button type="button" id="privClose" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-silver-soft text-navy transition hover:bg-silver-line" aria-label="Cerrar política de privacidad"><i data-lucide="x" class="h-5 w-5"></i></button>
@@ -710,7 +708,7 @@
   </dialog>
 
   <!-- ============ SELECTOR DE WHATSAPP ============ -->
-  <dialog id="waChooser" class="m-auto mb-0 w-full max-w-md rounded-t-[24px] p-0 text-graphite shadow-lift backdrop:bg-navy-900/60 sm:mb-auto sm:w-[calc(100%-2rem)] sm:rounded-[24px]" aria-labelledby="waTitle">
+  <dialog id="waChooser" class="m-auto mb-0 w-full max-w-md rounded-t-lg p-0 text-graphite shadow-lift backdrop:bg-navy-900/60 sm:mb-auto sm:w-[calc(100%-2rem)] sm:rounded-lg" aria-labelledby="waTitle">
     <div class="p-6 sm:p-7">
       <div class="flex items-start justify-between gap-4">
         <div>
@@ -731,7 +729,7 @@
 
   <!-- ============ MODAL FICHA ============ -->
   <div id="modal" class="pointer-events-none fixed inset-0 z-[60] flex items-end justify-center bg-navy-900/60 p-0 opacity-0 transition-opacity duration-300 sm:items-center sm:p-6" data-open="false" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="modal-panel relative max-h-[92vh] w-full max-w-4xl overflow-y-auto overflow-x-hidden rounded-t-[28px] bg-white sm:rounded-[28px]">
+    <div class="modal-panel relative max-h-[92vh] w-full max-w-4xl overflow-y-auto overflow-x-hidden rounded-t-lg bg-white sm:rounded-lg">
       <button id="mClose" class="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-navy shadow-soft backdrop-blur transition hover:bg-white" aria-label="Cerrar ficha">
         <i data-lucide="x" class="h-5 w-5"></i>
       </button>
@@ -739,7 +737,7 @@
         <div class="min-w-0 bg-silver-soft md:sticky md:top-0 md:self-start">
           <div id="gMain" class="img-fallback relative aspect-[4/3] select-none overflow-hidden">
             <img id="mImg" alt="" class="absolute inset-0 h-full w-full object-cover" />
-            <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-bold text-navy shadow-soft"><i data-lucide="scan-line" class="h-3.5 w-3.5 text-emerald-600"></i>Inspeccionado con Scanner</span>
+            <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-bold text-navy shadow-soft"><i data-lucide="scan-line" class="h-3.5 w-3.5 text-emerald-600"></i>Revisado con scanner</span>
             <button id="gPrev" type="button" class="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy shadow-soft backdrop-blur transition hover:bg-white" aria-label="Foto anterior"><i data-lucide="chevron-left" class="h-5 w-5"></i></button>
             <button id="gNext" type="button" class="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy shadow-soft backdrop-blur transition hover:bg-white" aria-label="Foto siguiente"><i data-lucide="chevron-right" class="h-5 w-5"></i></button>
             <span id="gCount" class="absolute bottom-3 right-3 rounded-full bg-navy/80 px-2.5 py-1 text-[12px] font-semibold text-white backdrop-blur"></span>
@@ -747,16 +745,16 @@
           <div id="gThumbs" class="thumbs flex gap-2 overflow-x-auto p-3"></div>
         </div>
         <div class="min-w-0 p-7 sm:p-9">
-          <p id="mType" class="text-[12px] font-bold uppercase tracking-brand text-silver"></p>
-          <h3 id="mTitle" class="mt-2 text-[26px] font-extrabold leading-tight tracking-tight text-navy"></h3>
+          <p id="mType" class="text-[14px] font-medium text-graphite/70"></p>
+          <h3 id="mTitle" class="wide mt-1 text-[28px] font-extrabold leading-tight text-navy"></h3>
           <p id="mVersion" class="mt-1 text-[14px] text-graphite/60"></p>
-          <p id="mPrice" class="mt-5 text-[32px] font-extrabold tracking-tight text-navy"></p>
+          <p class="mt-5"><span id="mPrice" class="plate text-[26px]"></span></p>
 
           <dl id="mSpecs" class="mt-6 grid grid-cols-2 gap-3"></dl>
 
           <p id="mResumen" class="mt-6 hidden text-[15px] font-semibold text-navy"></p>
 
-          <div id="mMantBox" class="mt-4 hidden rounded-2xl bg-silver-soft p-5">
+          <div id="mMantBox" class="mt-4 hidden rounded-md bg-silver-soft p-5">
             <p class="text-[13px] font-bold text-navy">Mantenciones recientes</p>
             <ul id="mMant" class="mt-3 grid gap-2 text-[14px] text-graphite/80 sm:grid-cols-2"></ul>
           </div>
@@ -766,14 +764,14 @@
             <div id="mEquip" class="mt-3 flex flex-wrap gap-2"></div>
           </div>
 
-          <div id="mChecksBox" class="mt-4 hidden rounded-2xl bg-silver-soft p-5">
+          <div id="mChecksBox" class="mt-4 hidden rounded-md bg-silver-soft p-5">
             <p class="text-[13px] font-bold text-navy">Informe de inspección</p>
             <ul id="mChecks" class="mt-3 space-y-2 text-[14px] text-graphite/80"></ul>
           </div>
 
-          <a id="mWa" href="#" target="_blank" rel="noopener" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-wa px-6 py-4 text-[15px] font-semibold text-white transition hover:brightness-95">
+          <a id="mWa" href="#" target="_blank" rel="noopener" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-wa px-6 py-4 text-[15px] font-semibold text-white transition hover:brightness-95">
             <svg viewBox="0 0 32 32" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.86 3 3.05 8.8 3.05 15.97c0 2.3.6 4.53 1.74 6.5L3 29l6.7-1.75a12.96 12.96 0 0 0 6.34 1.62h.01c7.17 0 12.99-5.8 12.99-12.97C29.04 8.8 23.21 3 16.04 3z"/></svg>
-            Consultar por WhatsApp
+            <span class="wa-label">Consultar por WhatsApp</span>
           </a>
           <p class="mt-3 text-center text-[12px] text-graphite/50">Agenda una visita segura o pide el video del diagnóstico.</p>
         </div>
@@ -800,10 +798,10 @@
     function elegirWhatsApp(msg) {
       const dlg = document.getElementById('waChooser');
       document.getElementById('waOpts').innerHTML = CONFIG.ASESORES.map(a => `
-        <a href="${waLink(msg, a.numero)}" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-2xl border border-silver-line p-4 transition hover:border-navy hover:bg-silver-soft">
+        <a href="${waLink(msg, a.numero)}" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-md border border-silver-line p-4 transition hover:border-navy hover:bg-silver-soft">
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-wa text-[18px] font-bold text-white">${a.nombre[0]}</span>
           <span class="flex-1"><span class="block text-[16px] font-bold text-navy">${a.nombre}</span><span class="block text-[13px] text-graphite/60">${a.tel}</span></span>
-          <span class="rounded-full bg-wa px-3 py-1.5 text-[12px] font-semibold text-white">Chatear</span>
+          <span class="rounded-lg bg-wa px-3 py-1.5 text-[12px] font-semibold text-white">Chatear</span>
         </a>`).join('');
       dlg.showModal();
     }
@@ -818,7 +816,7 @@
       {
         id: 2, marca: 'Changan', modelo: 'CX70', version: 'Luxury 1.6', tipo: 'SUV',
         anio: 2022, km: 55000, trans: 'Manual', comb: 'Bencina', motor: '1.6',
-        precio: 8390000, modo: 'Stock propio',
+        precio: 8390000, modo: 'Stock propio', vendido: true,
         fotos: FOTOS('changan-cx70-2022', 14),
         resumen: 'Único dueño, uso particular.',
         equipamiento: ['7 asientos', 'Sunroof', 'Pantalla táctil', 'Tapiz de cuero', 'Llantas de aleación', 'Barras de techo']
@@ -836,7 +834,9 @@
 
     const clp = (n) => '$' + n.toLocaleString('es-CL');
     const kmFmt = (n) => n.toLocaleString('es-CL') + ' km';
-    const precioTxt = (c) => c.precio ? clp(c.precio) : 'Precio a consultar';
+    const precioTxt = (c) => c.vendido ? 'Vendido' : (c.precio ? clp(c.precio) : 'Precio a consultar');
+    // Primero los disponibles; los vendidos quedan al final como referencia
+    const ordenados = () => [...CARS].sort((a, b) => (a.vendido ? 1 : 0) - (b.vendido ? 1 : 0));
     const portada = (c) => (c.fotos && c.fotos[0] ? c.fotos[0].src : c.img);
     const fallbackSVG = `<div class="absolute inset-0 grid place-items-center text-silver"><svg viewBox="0 0 64 32" class="w-28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 22h56M8 22l4-8c1-2 3-3 5-3h22c2 0 4 1 5.5 2.5L52 18l6 1.5c1 .3 2 1.3 2 2.5"/><circle cx="17" cy="23" r="4" fill="#fff"/><circle cx="48" cy="23" r="4" fill="#fff"/></svg></div>`;
 
@@ -848,34 +848,22 @@
     let filter = 'todos';
 
     function card(c) {
+      const vendido = !!c.vendido;
       return `
-      <article class="car-card group cursor-pointer overflow-hidden rounded-3xl border border-silver-line bg-white transition hover:-translate-y-0.5 hover:shadow-lift" data-id="${c.id}" tabindex="0" role="button" aria-label="Ver ficha ${c.marca} ${c.modelo}">
-        <div class="img-fallback relative aspect-[16/10] overflow-hidden">
+      <article class="car-card group cursor-pointer${vendido ? ' is-sold' : ''}" data-id="${c.id}" tabindex="0" role="button" aria-label="Ver ficha ${c.marca} ${c.modelo}${vendido ? ' (vendido)' : ''}">
+        <div class="car-photo">
           ${fallbackSVG}
-          <img src="${portada(c)}" alt="${c.marca} ${c.modelo} ${c.anio}" loading="lazy" class="card-img absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
-          <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-navy shadow-soft backdrop-blur"><i data-lucide="scan-line" class="h-3.5 w-3.5 text-emerald-600"></i>Inspeccionado con Scanner</span>
-          ${c.modo ? `<span class="absolute right-3 top-3 rounded-full bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">${c.modo}</span>` : ''}
-          ${c.fotos && c.fotos.length > 1 ? `<span class="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-navy/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur"><i data-lucide="images" class="h-3.5 w-3.5"></i>${c.fotos.length}</span>` : ''}
+          <img src="${portada(c)}" alt="${c.marca} ${c.modelo} ${c.anio}" loading="lazy" onerror="this.remove()" />
+          ${vendido ? '<span class="sold-stamp">Vendido</span>' : `<span class="tag"><i data-lucide="scan-line" class="h-3.5 w-3.5"></i>Revisado con scanner</span>`}
         </div>
-        <div class="p-6">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h3 class="text-[18px] font-bold text-navy">${c.marca} ${c.modelo}</h3>
-              <p class="mt-0.5 text-[13px] text-graphite/60">${c.version}</p>
-            </div>
-            <span class="rounded-md bg-silver-soft px-2 py-1 text-[11px] font-semibold text-graphite/70">${c.tipo}</span>
+        <div class="mt-4 flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <h3 class="wide text-[20px] font-bold leading-tight text-navy">${c.marca} ${c.modelo} <span class="font-semibold text-graphite/60">${c.anio}</span></h3>
+            <p class="mt-1 text-[14px] text-graphite/70">${c.version}</p>
           </div>
-          <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-graphite/70">
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="h-3.5 w-3.5 text-silver"></i>${c.anio}</span>
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="gauge" class="h-3.5 w-3.5 text-silver"></i>${kmFmt(c.km)}</span>
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="cog" class="h-3.5 w-3.5 text-silver"></i>${c.trans.split(' ')[0]}</span>
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="fuel" class="h-3.5 w-3.5 text-silver"></i>${c.comb}</span>
-          </div>
-          <div class="mt-5 flex items-center justify-between border-t border-silver-line pt-5">
-            <p class="${c.precio ? 'text-[22px]' : 'text-[17px]'} font-extrabold tracking-tight text-navy">${precioTxt(c)}</p>
-            <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-navy">Ver ficha <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
-          </div>
+          <span class="plate${vendido ? ' sold' : ''} ${c.precio || vendido ? 'text-[17px]' : 'text-[14px]'}">${precioTxt(c)}</span>
         </div>
+        <p class="mt-3 text-[14px] text-graphite/70">${kmFmt(c.km)}, ${c.trans.split(' ')[0].toLowerCase()}, ${c.comb.toLowerCase()}${c.modo ? `. ${c.modo}` : ''}</p>
       </article>`;
     }
 
@@ -886,13 +874,14 @@
 
     function render() {
       const q = search.value.trim().toLowerCase();
-      const list = CARS.filter(c =>
+      const list = ordenados().filter(c =>
         (filter === 'todos' || c.tipo === filter) &&
         (!q || `${c.marca} ${c.modelo} ${c.version} ${c.anio}`.toLowerCase().includes(q))
       );
       grid.innerHTML = list.map(card).join('');
       empty.classList.toggle('hidden', list.length > 0);
-      resultCount.textContent = `${list.length} ${list.length === 1 ? 'auto' : 'autos'}`;
+      const disp = list.filter(c => !c.vendido).length;
+      resultCount.textContent = `${disp} ${disp === 1 ? 'disponible' : 'disponibles'}`;
       lucide.createIcons();
     }
 
@@ -934,14 +923,16 @@
         `<button type="button" class="thumb h-14 w-[74px] shrink-0 overflow-hidden rounded-lg bg-white" data-i="${i}" aria-label="Ver foto ${i + 1}"><img src="${f.thumb}" alt="" loading="lazy" class="h-full w-full object-cover" /></button>`).join('') : '';
       ['gPrev', 'gNext', 'gCount'].forEach(id => document.getElementById(id).classList.toggle('hidden', galeria.length < 2));
       showFoto(0);
-      document.getElementById('mType').textContent = [c.tipo, c.modo].filter(Boolean).join(' · ');
+      document.getElementById('mType').textContent = [c.tipo, c.modo].filter(Boolean).join(', ');
       document.getElementById('mTitle').textContent = `${c.marca} ${c.modelo} ${c.anio}`;
       document.getElementById('mVersion').textContent = c.version;
-      document.getElementById('mPrice').textContent = precioTxt(c);
+      const mPrice = document.getElementById('mPrice');
+      mPrice.textContent = precioTxt(c);
+      mPrice.classList.toggle('sold', !!c.vendido);
       const specs = [['Año', c.anio], ['Kilometraje', kmFmt(c.km)], ['Transmisión', c.trans], ['Combustible', c.comb], ['Motor', c.motor]];
       if (c.duenos) specs.push(['Dueños', c.duenos]);
       document.getElementById('mSpecs').innerHTML = specs.map(([k, v]) =>
-        `<div class="rounded-xl border border-silver-line p-3"><dt class="text-[11px] font-semibold uppercase tracking-wider text-silver">${k}</dt><dd class="mt-1 text-[14px] font-semibold text-navy">${v}</dd></div>`).join('');
+        `<div class="border-t border-silver-line pt-2.5"><dt class="text-[13px] text-graphite/70">${k}</dt><dd class="mt-1 text-[14px] font-semibold text-navy">${v}</dd></div>`).join('');
       const fill = (boxId, listId, items, tpl) => {
         document.getElementById(boxId).classList.toggle('hidden', !(items && items.length));
         document.getElementById(listId).innerHTML = (items || []).map(tpl).join('');
@@ -952,7 +943,10 @@
       fill('mMantBox', 'mMant', c.mantenciones, li);
       fill('mEquipBox', 'mEquip', c.equipamiento, t => `<span class="rounded-full border border-silver-line px-3 py-1.5 text-[13px] font-semibold text-graphite/80">${t}</span>`);
       fill('mChecksBox', 'mChecks', c.inspeccion, li);
-      document.getElementById('mWa').dataset.msg = (`Hola UG Motors, me interesa el ${c.marca} ${c.modelo} ${c.version} ${c.anio} (${kmFmt(c.km)})${c.precio ? ` publicado a ${clp(c.precio)}` : ''}. ¿Está disponible?`);
+      const mWa = document.getElementById('mWa');
+      mWa.querySelector('.wa-label').textContent = c.vendido ? 'Buscar uno parecido por WhatsApp' : 'Consultar por WhatsApp';
+      if (c.vendido) mWa.dataset.msg = `Hola UG Motors, vi que el ${c.marca} ${c.modelo} ${c.anio} ya se vendió. ¿Tienen uno parecido?`;
+      else mWa.dataset.msg = (`Hola UG Motors, me interesa el ${c.marca} ${c.modelo} ${c.version} ${c.anio} (${kmFmt(c.km)})${c.precio ? ` publicado a ${clp(c.precio)}` : ''}. ¿Está disponible?`);
       modal.dataset.open = 'true';
       document.body.classList.add('modal-open');
       lucide.createIcons();
@@ -1476,13 +1470,13 @@
 
     // ===== Auto destacado en el inicio =====
     (function () {
-      const c = CARS[0];
+      const c = CARS.find(x => !x.vendido);
       const box = document.getElementById('heroCar');
       if (!c || !box) return;
       document.getElementById('heroImg').src = portada(c);
       document.getElementById('heroImg').alt = `${c.marca} ${c.modelo} ${c.anio}`;
       document.getElementById('heroTitle').textContent = `${c.marca} ${c.modelo} ${c.anio}`;
-      document.getElementById('heroMeta').textContent = `${kmFmt(c.km)} · ${c.trans.split(' ')[0]} · ${c.comb}`;
+      document.getElementById('heroMeta').textContent = `${c.version}, ${kmFmt(c.km)}`;
       document.getElementById('heroPrice').textContent = precioTxt(c);
       box.classList.remove('hidden');
       box.addEventListener('click', () => openModal(c.id));
