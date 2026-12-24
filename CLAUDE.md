@@ -8,6 +8,7 @@ Los estilos de Tailwind se generan de antemano en `public/css/tailwind.css` (ya 
 - Fotos en `public/autos/<marca-modelo-año>/`: `01.jpg`, `02.jpg`… a 1600x1200 y miniaturas `t01.jpg`… a 360x270. La `01` es la portada.
 - En las fotos, la patente se tapa con el logo de UG Motors (placa blanca con la llanta y el logotipo).
 - Agregar el auto al principio de `const CARS = [...]` en `public/index.html`, con `fotos: FOTOS('<carpeta>', <cantidad>)`. `precio: null` muestra "Precio a consultar".
+- La portada muestra a pantalla completa el primer auto disponible de `CARS`. Con `fotoPortada: <número>` eliges qué foto usar: conviene una con el auto hacia la derecha, para que el título no lo tape.
 
 ## Marcar un auto como vendido
 Agregar `vendido: true` a su entrada en `CARS`. Queda en gris con el timbre "Vendido", va al final del catálogo, deja de aparecer en la portada y su botón de WhatsApp pide uno parecido.
