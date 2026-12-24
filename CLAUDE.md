@@ -2,6 +2,8 @@
 
 Sitio de una sola página: `public/index.html`. Se publica solo: cada `git push` a `main` lo despliega Cloudflare Workers Builds en 1 a 2 minutos.
 
+Los estilos de Tailwind se generan de antemano en `public/css/tailwind.css` (ya no se usa el CDN). Si agregas o cambias clases de Tailwind en `public/index.html`, corre `npm install` una vez y luego `npm run css`, y sube también ese archivo. Si no, las clases nuevas no tendrán estilo.
+
 ## Publicar un auto
 - Fotos en `public/autos/<marca-modelo-año>/`: `01.jpg`, `02.jpg`… a 1600x1200 y miniaturas `t01.jpg`… a 360x270. La `01` es la portada.
 - En las fotos, la patente se tapa con el logo de UG Motors (placa blanca con la llanta y el logotipo).

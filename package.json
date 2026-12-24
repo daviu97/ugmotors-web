@@ -1,0 +1,10 @@
+{
+  "name": "ugmotors-web",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i styles/tailwind.css -o public/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

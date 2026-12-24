@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es-CL" class="scroll-smooth">
+<html lang="es-CL">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>UG Motors · Consignación virtual y compra directa de vehículos</title>
   <meta name="claude:search" content="Sitio web de UG Motors: compra, venta y consignación virtual de autos. Muestra un catálogo de vehículos con fichas y fotos, un tasador con formulario y contacto por WhatsApp. Diseño blanco con negro carbón y gris, con una llanta de logo que gira al hacer scroll." />
   <meta name="description" content="Vende tu auto sin dejar de usarlo. Consignación virtual con inspección por scanner profesional, prueba de ruta y transacción 100% segura. También compramos tu auto." />
-  <meta name="theme-color" content="#1B1E25" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="canonical" href="https://ugmotors.cl/" />
 
   <!-- Íconos -->
@@ -33,27 +33,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'] },
-          colors: {
-            navy: { DEFAULT: '#1B1E25', 600: '#2A2E37', 700: '#121419', 900: '#0A0B0E' },
-            silver: { DEFAULT: '#8B95A7', soft: '#F4F5F7', line: '#E4E6EA' },
-            graphite: '#1F2329',
-            wa: '#25D366'
-          },
-          letterSpacing: { brand: '0.28em' },
-          boxShadow: {
-            soft: '0 1px 2px rgba(27,30,37,.04), 0 8px 24px -12px rgba(27,30,37,.12)',
-            lift: '0 2px 4px rgba(27,30,37,.04), 0 24px 48px -20px rgba(27,30,37,.25)'
-          }
-        }
-      }
-    };
-  </script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <style>
@@ -70,11 +49,8 @@
     /* Botones */
     .btn-dark, .btn-light { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: 0 1.4rem; border-radius: 8px; font-weight: 600; font-size: 15px; transition: background-color .2s, color .2s; }
     .btn-dark { background: var(--asfalto); color: #fff; }
-    .btn-dark:hover { background: #2A2E37; }
     .btn-light { background: #fff; color: var(--asfalto); }
-    .btn-light:hover { background: var(--hormigon); }
     .nav-link { padding: .4rem 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
-    .nav-link:hover { border-color: var(--asfalto); }
 
     /* Patente: el precio se muestra como una placa */
     .plate { display: inline-flex; align-items: center; white-space: nowrap; font-stretch: 125%; font-weight: 800; letter-spacing: .01em; color: var(--asfalto); background: #fff; border: 2px solid var(--asfalto); border-radius: 6px; padding: .2em .55em; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -83,8 +59,7 @@
     /* Hero */
     .hero-wheel { position: absolute; width: min(1100px, 150vw); height: min(1100px, 150vw); left: -38%; top: -22%; color: rgba(255,255,255,.055); pointer-events: none; }
     .hero-actions { display: grid; border-top: 1px solid rgba(255,255,255,.18); }
-    .hero-actions a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid rgba(255,255,255,.18); transition: padding-left .25s ease; }
-    .hero-actions a:hover { padding-left: .5rem; }
+    .hero-actions a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid rgba(255,255,255,.18); }
     .hero-actions .t { font-stretch: 125%; font-weight: 700; font-size: 19px; }
     .hero-actions .s { font-size: 14px; color: rgba(255,255,255,.65); text-align: right; }
     @media (max-width: 480px) { .hero-actions .s { display: none; } }
@@ -100,14 +75,12 @@
 
     /* Filtros */
     .chip { min-height: 40px; padding: 0 1rem; border-radius: 6px; border: 1px solid var(--linea); font-size: 14px; font-weight: 600; color: #1F2329; background: #fff; transition: border-color .2s; }
-    .chip:hover { border-color: var(--asfalto); }
     .chip[aria-pressed="true"] { background: var(--asfalto); color: #fff; border-color: var(--asfalto); }
 
     /* Tarjeta de auto: foto protagonista, sin caja */
     .car-card { display: block; text-align: left; }
     .car-photo { position: relative; overflow: hidden; border-radius: 6px; background: #E4E6EA; aspect-ratio: 4 / 3; }
     .car-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-    .car-card:hover .car-photo img { transform: scale(1.03); }
     .car-card.is-sold .car-photo img { filter: grayscale(1) contrast(.9); opacity: .75; }
     .sold-stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-8deg); font-stretch: 125%; font-weight: 800; font-size: 26px; letter-spacing: .02em; color: var(--asfalto); background: #fff; border: 3px solid var(--asfalto); border-radius: 8px; padding: .25em .7em; }
     .tag { position: absolute; left: .75rem; top: .75rem; display: inline-flex; align-items: center; gap: .35rem; background: rgba(255,255,255,.95); color: var(--asfalto); font-size: 12px; font-weight: 600; padding: .35rem .6rem; border-radius: 4px; }
@@ -176,7 +149,47 @@
     @media (prefers-reduced-motion: reduce) { .wa-pulse::before { animation: none; } }
     .nav-scrolled { border-color: #D9DCE1 !important; }
     .reveal { }
+
+    /* ===== Pulido (emil-design-eng, mobile-native) ===== */
+    :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+    html { -webkit-tap-highlight-color: transparent; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    a, button, [role="button"], summary, label { touch-action: manipulation; }
+    button, [role="button"], .chip, .btn-dark, .btn-light, .hero-actions a, .modo-tab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    /* iOS no hace zoom al escribir con letra de 16px o más */
+    input, select, textarea { font-size: 16px !important; }
+    /* Respuesta inmediata al presionar */
+    .btn-dark, .btn-light, .chip, #mWa, #waFloat, form button[type="submit"] { transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease; }
+    .btn-dark:active, .btn-light:active, .chip:active, #mWa:active, #waFloat:active, form button[type="submit"]:active { transform: scale(0.97); }
+    .car-photo, #heroCar { transition: transform 160ms var(--ease-out); }
+    .car-card:active .car-photo, #heroCar:active { transform: scale(0.99); }
+    /* Los efectos de hover solo con mouse, para que no queden pegados en el celular */
+    .hero-actions .t { display: inline-block; transition: transform 200ms var(--ease-out); }
+    .car-photo img { transition: transform 500ms var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) {
+      .hero-actions a:hover .t { transform: translateX(6px); }
+      .car-card:hover .car-photo img { transform: scale(1.03); }
+      .nav-link:hover { border-color: var(--asfalto); }
+      .chip:hover { border-color: var(--asfalto); }
+      .btn-dark:hover { background: #2A2E37; }
+      .btn-light:hover { background: var(--hormigon); }
+    }
+    /* Ficha: entra con ease-out y sale más rápido */
+    .modal-panel { transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out); overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom, 0px); }
+    #modal[data-open="true"] .modal-panel { transition-duration: 320ms; }
+    /* Diálogos de WhatsApp y privacidad */
+    dialog[open] { animation: dlgIn 220ms var(--ease-out); }
+    @keyframes dlgIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+    /* Botón flotante sobre la zona segura del iPhone */
+    #waFloat { bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); right: calc(1.25rem + env(safe-area-inset-right, 0px)); }
+    /* El pulso del WhatsApp se repite 3 veces y se detiene */
+    .wa-pulse::before { animation-iteration-count: 3 !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    }
   </style>
+  <!-- Tailwind va después, igual que lo inyectaba el CDN, para que sus utilidades (hidden, sm:…) ganen -->
+  <link rel="stylesheet" href="css/tailwind.css" />
 </head>
 
 <body class="bg-white">
@@ -306,8 +319,8 @@
     <section id="como-funciona" class="scroll-mt-20 bg-concrete py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px] lg:col-span-7">Consignación virtual: tu auto se vende y tú lo sigues usando.</h2>
-          <p class="text-[16px] leading-relaxed text-graphite/75 lg:col-span-5">Tú decides el precio con nuestra asesoría. Nosotros hacemos el resto, y solo traes el auto cuando hay una visita confirmada.</p>
+          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px] lg:col-span-7">Consignación virtual</h2>
+          <p class="text-[16px] leading-relaxed text-graphite/75 lg:col-span-5">Tu auto se vende mientras lo sigues usando. Tú decides el precio con nuestra asesoría, nosotros hacemos el resto y solo lo traes cuando hay una visita confirmada.</p>
         </div>
 
         <ol class="road mt-14">
@@ -334,7 +347,7 @@
     <section id="inspeccion" class="scroll-mt-20 bg-white py-16 sm:py-24">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-5">
-          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">Si no pasa la revisión, no se publica.</h2>
+          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">Sin revisión aprobada, no se publica.</h2>
           <p class="mt-5 text-[16px] leading-relaxed text-graphite/75">Cada auto que ofrecemos, consignado o propio, pasa por tres revisiones antes de salir al catálogo.</p>
           <div class="mt-8 rounded-md bg-navy p-7 text-white">
             <p class="wide text-[19px] font-bold">Diagnóstico grabado en video</p>
@@ -362,7 +375,7 @@
     <!-- ============ POR TU CUENTA VS. CON UG MOTORS ============ -->
     <section class="bg-concrete py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 class="wide max-w-3xl text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">Vender por tu cuenta tiene riesgos. Con nosotros, no.</h2>
+        <h2 class="wide max-w-3xl text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">Los riesgos de vender solo</h2>
         <div class="compare mt-12">
           <div class="compare-head"><span>Vendiendo por tu cuenta</span><span>Con UG Motors</span></div>
           <div class="compare-row">
@@ -401,7 +414,7 @@
     <section id="contacto" class="scroll-mt-20 border-t border-silver-line bg-white py-16 sm:py-24">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div class="lg:col-span-5 reveal">
-          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">¿Cuánto vale tu auto? Te lo decimos en minutos.</h2>
+          <h2 class="wide text-[32px] font-extrabold leading-[1.05] text-navy sm:text-[44px]">¿Cuánto vale tu auto?</h2>
           <p class="mt-5 text-[16px] leading-relaxed text-graphite/75">Ingresa marca, modelo, versión, año y kilometraje de tu auto. Un ejecutivo de nuestro equipo revisa el mercado para tu versión exacta y te contacta con el precio por llamada o WhatsApp, como prefieras.</p>
 
           <ol class="mt-9 space-y-0">
@@ -773,7 +786,7 @@
             <svg viewBox="0 0 32 32" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.86 3 3.05 8.8 3.05 15.97c0 2.3.6 4.53 1.74 6.5L3 29l6.7-1.75a12.96 12.96 0 0 0 6.34 1.62h.01c7.17 0 12.99-5.8 12.99-12.97C29.04 8.8 23.21 3 16.04 3z"/></svg>
             <span class="wa-label">Consultar por WhatsApp</span>
           </a>
-          <p class="mt-3 text-center text-[12px] text-graphite/50">Agenda una visita segura o pide el video del diagnóstico.</p>
+          <p id="mWaNote" class="mt-3 text-center text-[13px] text-graphite/70">Agenda una visita segura o pide el video del diagnóstico.</p>
         </div>
       </div>
     </div>
@@ -944,6 +957,7 @@
       fill('mEquipBox', 'mEquip', c.equipamiento, t => `<span class="rounded-full border border-silver-line px-3 py-1.5 text-[13px] font-semibold text-graphite/80">${t}</span>`);
       fill('mChecksBox', 'mChecks', c.inspeccion, li);
       const mWa = document.getElementById('mWa');
+      document.getElementById('mWaNote').textContent = c.vendido ? 'Te avisamos cuando llegue uno similar.' : 'Agenda una visita segura o pide el video del diagnóstico.';
       mWa.querySelector('.wa-label').textContent = c.vendido ? 'Buscar uno parecido por WhatsApp' : 'Consultar por WhatsApp';
       if (c.vendido) mWa.dataset.msg = `Hola UG Motors, vi que el ${c.marca} ${c.modelo} ${c.anio} ya se vendió. ¿Tienen uno parecido?`;
       else mWa.dataset.msg = (`Hola UG Motors, me interesa el ${c.marca} ${c.modelo} ${c.version} ${c.anio} (${kmFmt(c.km)})${c.precio ? ` publicado a ${clp(c.precio)}` : ''}. ¿Está disponible?`);
