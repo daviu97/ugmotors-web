@@ -11,7 +11,8 @@ Sitio de una sola página: `public/index.html`. Se publica solo: cada `git push`
 Agregar `vendido: true` a su entrada en `CARS`. Queda en gris con el timbre "Vendido", va al final del catálogo, deja de aparecer en la portada y su botón de WhatsApp pide uno parecido.
 
 ## Diseño
-Antes de cambiar el diseño, usar las skills en `.claude/skills/` (frontend-design y ui-ux-pro-max). Mantener la paleta del logo (negro asfalto `#1B1E25`, gris maza `#8B95A7`), la tipografía Archivo y la llanta del logo que gira con el scroll.
+Antes de cambiar el diseño, usar las skills en `.claude/skills/`: frontend-design, ui-ux-pro-max, las de Emil Kowalski (emil-design-eng, animate, review-animations, mobile-native, fix-layout-shift y otras) y taste-copywriting para los textos.
+La skill principal de Taste Skill (design-taste-frontend) pesa unos 120 MB y no está en el repositorio. Para usarla, clonar https://github.com/Leonxlnx/taste-skill y copiar `skills/taste-skill` a `~/.claude/skills/design-taste-frontend`. Mantener la paleta del logo (negro asfalto `#1B1E25`, gris maza `#8B95A7`), la tipografía Archivo y la llanta del logo que gira con el scroll.
 
 ## Contacto en el sitio
 WhatsApp: David +56 9 8250 2791 y José +56 9 6907 7119 (`CONFIG.ASESORES`). Correo: ugmotorscl@gmail.com. Instagram: @ugmotors.cl.
